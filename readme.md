@@ -1,16 +1,34 @@
 # FocusShift
 
-FocusShift is an ADHD-friendly study support platform designed to help university students start tasks, manage time, and maintain focus.
+FocusShift is an ADHD-friendly study support web application designed to help university students manage tasks, initiate work, and maintain focus.
 
-## Core Idea
-The system reduces executive function barriers by breaking tasks into steps and guiding structured focus sessions.
+## Current Status
+Project scaffold created (Phase 1).
 
 ## Tech Stack
 - Node.js
 - Express.js
-- MySQL
 - EJS
+- MySQL
 - Bootstrap 5
 
-## Current Status
-Phase 1 – Foundation Setup
+## How to Run
+
+1. Install dependencies:
+npm install
+
+2. Create environment file:
+cp .env.example .env
+
+3. Start server:
+node index.js
+
+4. Open:
+http://localhost:8000
+
+## Project Structure
+MVC architecture:
+- routes/
+- controllers/
+- models/
+- views/
