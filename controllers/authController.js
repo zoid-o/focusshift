@@ -1,0 +1,122 @@
+const bcrypt = require("bcrypt");
+const userModel = require("../models/userModel");
+const { validationResult } = require('express-validator');
+const basePath = process.env.APP_BASE_PATH || "";
+
+module.exports = {
+
+    // Show register page
+    showRegister: (req, res) => {
+        res.render("register", { errors: [] });
+    },
+
+    // Handle registration
+    registerUser: async (req, res, next) => {
+        const errors = validationResult(req);
+
+        // Return validation errors to the form
+        if (!errors.isEmpty()) {
+            return res.render("register", { errors: errors.array() });
+        }
+
+        // Extract and sanitise input
+        const username = req.body.username.trim();
+        const email = req.body.email.trim();
+        const password = req.body.password;
+
+        try {
+
+            // Check for exisitng username or email
+            const existing = await userModel.findDuplicate(username, email);
+            if (existing.length > 0) {
+                return res.render("register", {
+                errors: [{ msg: "Username or email already exists." }]
+                });
+            }
+
+            // Hash password before saving
+            const password_hash = await bcrypt.hash(password, 10);
+            
+            // Create new user record
+            await userModel.createUser({
+                username,
+                email,
+                password_hash
+            });
+
+            // Redirects to login on success
+            res.redirect(`${basePath}/login`);
+            
+        } catch (err) {
+            err.status = 500;
+            err.publicMessage = "Registration failed. Please try again.";
+            next(err);
+        }
+    },
+
+    // Shows login page
+    showLogin: (req, res) => {
+        res.render("login", { errors: [] });
+    },
+
+    // Handle user login
+    loginUser: async (req, res, next) => {
+
+        const errors = validationResult(req);
+
+        // Return validation errors
+        if (!errors.isEmpty()) {
+            return res.render("login", { errors: errors.array() });
+        }
+
+        const username = req.body.username.trim();
+        const password = req.body.password;
+
+        try {  
+            // Find user by username
+            const user = await userModel.findByUsername(username);
+
+            if (!user) {
+                return res.render("login", {
+                    errors: [{ msg: "User not found or incorrect username." }]
+                });
+            }
+
+            // Compare hashed passwords
+            const match = await bcrypt.compare(password, user.password_hash);
+
+            if (!match) {
+                return res.render("login", {
+                    errors: [{ msg: "Incorrect password." }]
+                });
+            }
+
+            // Save Session Info
+            req.session.userId = user.id;
+            req.session.username = user.username;
+
+            // Redirect user to intended page or home
+            const redirectTo = req.session.redirectTo || "/dashboard";
+            delete req.session.redirectTo;
+
+            res.redirect(basePath + redirectTo);
+
+        } catch (err) {
+            err.status = 500;
+            err.publicMessage = "Login failed. Please try again.";
+            next(err);
+        }
+    },
+
+    // Destory session and log user out
+    logout: (req, res, next) => {
+        req.session.destroy((err) => {
+            if (err) {
+                err.status = 500;
+                err.publicMessage = "Logout failed.";
+                return next(err);
+            }
+            res.redirect(`${basePath}/`);
+        })
+    }
+};

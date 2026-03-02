@@ -1,0 +1,23 @@
+{
+  "name": "focusshift",
+  "version": "1.0.0",
+  "description": "ADHD-friendly study support platform for university students (Final Year Project)",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Adnan Hussain",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^17.3.1",
+    "ejs": "^4.0.1",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "express-validator": "^7.3.1",
+    "mysql2": "^3.18.2"
+  }
+}
