@@ -1,0 +1,15 @@
+<h1>Create Task</h1>
+
+<form method="POST" action="/tasks">
+  <input type="text" name="title" placeholder="Task title" required>
+  <input type="date" name="deadline">
+  <label>Priority:</label>
+  <select name="priority">
+    <option value="low">Low</option>
+    <option value="medium" selected>Medium</option>
+    <option value="high">High</option>
+  </select>
+  <button type="submit">Create</button>
+</form>
+
+<a href="/tasks">← Back</a>

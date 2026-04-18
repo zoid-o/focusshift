@@ -1,0 +1,64 @@
+<h1>FocusShift Dashboard</h1>
+
+<% if (guest) { %>
+    <h2> Welcome to FocusShift </h2>
+<% } %>
+
+<% if (session.userId) { %>
+    <a href="/tasks">Tasks</a> |
+    <a href="/logout">Logout</a>
+<% } else { %>
+    <a href="/login">Login</a> 
+    <a href="/register">Register</a> 
+<% } %>
+
+<hr>
+
+<h2>Upcoming Deadlines</h2>
+<ul>
+    <% tasks
+        .filter(t => t.deadline && t.status !== "completed")
+        .sort((a, b) => new Date(a.deadline) - new Date(b.deadline))
+        .slice(0,3)
+        .forEach(task => { %>
+      
+        <li>
+            <%= task.title %>
+            <% if (task.deadline) { %>
+                (Due: <%= task.deadline %>)
+            <% } %>
+        </li>
+    <% }) %>
+</ul>
+
+<hr>
+
+<h2>Tasks</h2>
+<ul>
+    <% tasks
+        .filter(t => t.status !== "completed")
+        .slice(0, 5)
+        .forEach(task => { %>
+        <li><%= task.title %></li>
+    <% }) %>
+</ul>
+
+<hr>
+
+<h2>Progress</h2>
+
+<%
+    const totalSessions = sessions.length;
+    const totalMinutes = sessions.reduce((sum, s) => sum + s.duration_minutes, 0);
+%>
+
+<p>Total Session: <%= totalSessions %></p>
+<p>Total Focus time: <%= totalMinutes %></p>
+
+<hr>
+
+<h2>Quick Start</h2>
+
+<form action="/focus/start" method="POST">
+    <button type="submit">Start Focus</button>
+</form>

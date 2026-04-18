@@ -116,7 +116,7 @@ module.exports = {
                 err.publicMessage = "Logout failed.";
                 return next(err);
             }
-            res.redirect(`${basePath}/`);
+            res.redirect(`${basePath}/dashboard`);
         })
     }
 };

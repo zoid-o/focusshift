@@ -1,0 +1,26 @@
+<h1><%= task.title %></h1>
+
+<p>Deadline: <%= task.deadline || "None" %></p>
+
+<h3>Subtasks</h3>
+
+<ul>
+  <% if (subtasks.length === 0) { %>
+    <li>No steps yet</li>
+  <% } %>
+
+  <% subtasks.forEach(sub => { %>
+    <li><%= sub.description %></li>
+  <% }) %>
+</ul>
+
+<h3>Add Step</h3>
+
+<form method="POST" action="/tasks/subtasks">
+  <input type="hidden" name="task_id" value="<%= task.id %>">
+  <input type="text" name="description" placeholder="Step..." required>
+  <button type="submit">Add</button>
+</form>
+
+<br>
+<a href="/tasks">← Back</a>

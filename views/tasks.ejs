@@ -1,0 +1,127 @@
+<h1>Your Tasks</h1>
+
+<a href="/tasks/new">+ New Task</a> |
+<a href="/logout">Logout</a>
+
+<h2>Focus Session</h2>
+
+<% if (session.focusStart) { %>
+  <p>🟢 Focus running</p>
+
+  <% const currentTask = tasks.find(t => t.id === Number(session.focusTask)); %>
+
+  <% if (currentTask) { %>
+    <p>Focusing on: <strong><%= currentTask.title %></strong></p>
+  <% } %>
+
+  <h3 id="timer">00:00:00</h3>
+
+  <form action="/focus/end" method="POST">
+    <button type="submit">End Focus</button>
+  </form>
+
+  <h3>Distraction Log</h3>
+
+  <form action="/distraction/add" method="POST">
+    <input
+      type="text"
+      name="content"
+      placeholder="Write distraction and continue..."
+      required autofocus
+    >
+    <button type="submit">Add</button>
+  </form>
+
+  <% if (logs && logs.length > 0) { %>
+    <ul>
+      <% logs.slice(0, 5).forEach(log => { %>
+        <li><%= log.content %></li>
+      <% }) %>
+    </ul>
+  <% } else { %>
+    <p>No distractions logged yet</p>
+  <% } %>
+
+<% } else { %>
+  <p>🔴 No active session</p>
+<% } %>
+
+<ul>
+  <% tasks.forEach(task => { %>
+    <li>
+      <a href="/tasks/<%= task.id %>">
+        <% if (task.status === "completed") { %>
+          <span style="text-decoration: line-through; opacity: 0.5;">
+            <%= task.title %>
+          </span>
+        <% } else { %> 
+          <%= task.title %>
+        <% } %> 
+      </a>
+
+      (<%= task.priority %>)
+      
+      <% if (task.status === "completed") { %>
+        <span style="color: green; margin-left: 5px;">Completed</span>
+      <% } else if (task.status === "in_progress") { %>
+        <span style="color: orange; margin-left: 5px;">In Progress</span>
+      <% } %>
+
+      
+      <% if (task.status === "completed") { %>  
+        <form action="/tasks/<%= task.id %>/undo" method="POST" style="display: inline;">
+          <button>Undo</button>
+        </form>
+      <% } else { %>
+        <form action="/tasks/<%= task.id %>/complete" method="POST" style="display: inline;">
+          <button>Done</button>
+        </form>
+      <% } %>
+        
+      <form action="/tasks/<%= task.id %>/delete" method="POST" style="display: inline;">
+        <button>Delete</button>
+      </form>
+      
+      <% if (task.status === "completed") { %> 
+
+        <button disabled style="opacity: 0.5;">Focus</button>
+        <button disabled style="opacity: 0.5;">Pomodoro</button>
+
+      <% } else { %>
+
+        <form action="/focus/start" method="POST" style="display:inline;">
+          <input type="hidden" name="task_id" value="<%= task.id %>">
+          <input type="hidden" name="mode" value="focus">
+
+          <% if (session.focusStart) { %>
+              <button disabled>Focus</button>
+          <% } else { %>
+              <button type="submit">Focus</button>
+          <% } %>
+        </form>
+
+        <form action="/focus/start" method="POST" style="display:inline;">
+          <input type="hidden" name="task_id" value="<%= task.id %>">
+          <input type="hidden" name="mode" value="pomodoro">
+
+          <% if (session.focusStart) { %>
+              <button disabled>Pomodoro</button>
+          <% } else { %>
+              <button type="submit">Pomodoro</button>
+          <% } %>
+        </form>      
+      <% } %>
+    </li>
+  <% }) %>
+</ul>
+
+<script src="/js/timer.js"></script>
+
+<% if (session.focusStart) { %>
+<script>
+  startTimer(
+    <%= session.focusStart %>,
+    <%= session.focusDuration || "null" %>
+  );
+</script>
+<% } %>
