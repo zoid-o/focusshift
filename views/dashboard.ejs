@@ -54,6 +54,22 @@
 
 <p>Total Session: <%= totalSessions %></p>
 <p>Total Focus time: <%= totalMinutes %></p>
+<p>Total Tasks: <%= totalTasks %></p>
+<p>Completed Tasks: <%= completeTask %></p>
+<p>Progress: <%= progressPercent%>%</p>
+
+<div style="width: 100; background: #eee; border-radius: 8; overflow: hidden;">
+    <div style="
+        width: <%= progressPercent %>%;
+        background: #4caf50;
+        color: white;
+        text-align: center;
+        padding: 5px 0;
+    ">
+        <%= progressPercent %>%
+    </div>
+</div>
+
 
 <hr>
 

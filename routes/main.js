@@ -35,8 +35,23 @@ router.get("/dashboard", async (req, res, next) => {
 
     const tasks = await taskModel.getTasksByUser(userId);
     const sessions = await focusModel.getSessionsByUser(userId);
+    const progressData = await taskModel.getTaskProgress(userId);
 
-    res.render("dashboard", { tasks, sessions, guest: false });
+    const totalTasks = progressData.total || 0;
+    const completeTask = progressData.completed || 0;
+
+    const progressPercent = totalTasks
+      ? Math.round((completeTask / totalTasks) * 100)
+      : 0;
+
+    res.render("dashboard", { 
+      tasks, 
+      sessions, 
+      guest: false,
+      totalTasks,
+      completeTask,
+      progressPercent
+    });
   } catch (err) {
     next(err);
   }

@@ -68,5 +68,22 @@ module.exports = {
             "DELETE FROM tasks WHERE id =? AND user_id = ?",
             [taskId, userId]
         );
+    },
+
+    // Get task progress
+    getTaskProgress: async (userId) => {
+        const [rows] = await db.query(
+            `
+            SELECT
+                COUNT(*) AS total,
+                SUM(CASE WHEN status = 'completed' THEN 1 ELSE 0 END) AS completed
+            FROM tasks
+            WHERE user_id = ?
+            `,
+            [userId]           
+        );
+
+        return rows[0];
     }
+
 };
