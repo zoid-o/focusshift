@@ -36,7 +36,7 @@ CREATE TABLE subtasks (
     id INT AUTO_INCREMENT PRIMARY KEY,
     task_id INT NOT NULL,
     description TEXT NOT NULL,
-    completed BOOLEAN DEFAULT FALSE,
+    status ENUM('pending','completed') DEFAULT 'pending',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     
     FOREIGN KEY (task_id)

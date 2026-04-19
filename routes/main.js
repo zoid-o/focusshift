@@ -25,7 +25,17 @@ router.get("/dashboard", async (req, res, next) => {
   try {
 
     if (!req.session.userId) {
-      return res.render("dashboard", {tasks: [], sessions: [], guest: true})
+      return res.render("dashboard", { 
+        tasks: [], 
+        sessions: [], 
+        guest: true,
+        totalTasks: 0,
+        completeTask: 0,
+        progressPercent: 0,
+        weeklyTotal: 0,
+        weeklyCompleted: 0,
+        weeklyPercent: 0
+      });
     }
 
     const taskModel = require("../models/taskModel");
@@ -36,6 +46,7 @@ router.get("/dashboard", async (req, res, next) => {
     const tasks = await taskModel.getTasksByUser(userId);
     const sessions = await focusModel.getSessionsByUser(userId);
     const progressData = await taskModel.getTaskProgress(userId);
+    const weeklyData = await taskModel.getWeeklyProgress(userId);
 
     const totalTasks = progressData.total || 0;
     const completeTask = progressData.completed || 0;
@@ -44,13 +55,23 @@ router.get("/dashboard", async (req, res, next) => {
       ? Math.round((completeTask / totalTasks) * 100)
       : 0;
 
+    const weeklyTotal = weeklyData.total || 0;
+    const weeklyCompleted = weeklyData.completed || 0;
+
+    const weeklyPercent = weeklyTotal
+      ? Math.round((weeklyCompleted / weeklyTotal) * 100)
+      : 0;
+    
     res.render("dashboard", { 
       tasks, 
       sessions, 
       guest: false,
       totalTasks,
       completeTask,
-      progressPercent
+      progressPercent,
+      weeklyTotal,
+      weeklyCompleted,
+      weeklyPercent
     });
   } catch (err) {
     next(err);

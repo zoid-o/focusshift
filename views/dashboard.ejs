@@ -70,6 +70,24 @@
     </div>
 </div>
 
+<h3>This Week</h3>
+
+<p>Tasks this week: <%= weeklyTotal %></p>
+<p>Completed this week: <%= weeklyCompleted%></p>
+<p>Weekly Progress: <%= weeklyPercent %>%</p>
+
+<div style="width: 100; background: #eee; border-radius: 8; overflow: hidden;">
+    <div style="
+        width: <%= weeklyPercent %>%;
+        background: #4caf50;
+        color: white;
+        text-align: center;
+        padding: 5px 0;
+    ">
+        <%= weeklyPercent %>%
+    </div>
+</div>
+
 
 <hr>
 

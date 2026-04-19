@@ -10,7 +10,20 @@
   <% } %>
 
   <% subtasks.forEach(sub => { %>
-    <li><%= sub.description %></li>
+    <li>
+      <% if (sub.status === "completed") { %>
+        <span style="text-decoration: line-through; opacity: 0.6;">
+          <%= sub.description %>
+        </span>
+        <form action="/tasks/<%= task.id %>/subtasks/<%= sub.id %>/undo" method="POST" style="display:inline">
+          <button>Undo</button>
+        </form>
+      <% } else { %>
+        <form action="/tasks/<%= task.id %>/subtasks/<%= sub.id %>/complete" method="POST" style="display:inline">
+          <button>Done</button>
+        </form>
+      <% } %>
+    </li>
   <% }) %>
 </ul>
 

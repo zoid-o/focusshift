@@ -11,5 +11,7 @@ router.post("/subtasks", requireAuth, taskController.createSubtask);
 router.post("/:id/complete", requireAuth, taskController.completeTask);
 router.post("/:id/delete", requireAuth, taskController.deleteTask);
 router.post("/:id/undo", requireAuth, taskController.undoTask);
+router.post("/:taskId/subtasks/:subtaskId/complete", requireAuth, taskController.completeSubtask);
+router.post("/:taskId/subtasks/:subtaskId/undo", requireAuth, taskController.undoSubtask);
 
 module.exports = router;

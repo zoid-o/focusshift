@@ -84,6 +84,82 @@ module.exports = {
         );
 
         return rows[0];
-    }
+    },
 
+    getWeeklyProgress: async (userId) => {
+        const [rows] = await db.query(
+            `
+            SELECT
+                COUNT(*) AS total,
+                SUM(CASE WHEN status = 'completed' THEN 1 ELSE 0 END) AS completed
+            FROM tasks
+            WHERE user_id = ?
+            AND YEARWEEK(created_at, 1) = YEARWEEK(CURDATE(), 1)
+            `,
+            [userId]           
+        );
+
+        return rows[0];
+    },
+
+    getTaskProgressBySubtasks: async (taskId, userId) => {
+        const [rows] = await db.query(
+            `
+            SELECT
+                COUNT(*) AS total,
+                SUM(CASE WHEN s.status = 'completed' THEN 1 ELSE 0 END) AS completed
+            FROM subtasks s
+            JOIN tasks t ON s.task_id = t.id
+            WHERE s.task_id = ? AND t.user_id =?
+            `,
+            [taskId, userId]           
+        );
+
+        return rows[0];
+    },
+
+    updateSubtaskStatus: async (subtaskId, taskId, userId, status) => {
+        await db.query(
+            `
+            UPDATE subtasks s
+            JOIN tasks t ON s.task_id = t.id
+            SET s.status = ?
+            WHERE s.id = ? AND s.task_id = ? AND t.user_id =?
+            `,
+            [status, subtaskId, taskId, userId]
+        );
+    },
+
+    recalculateTaskStatusFromSubtasks: async (taskId, userId) => {
+        const [rows] = await db.query(
+            `
+            SELECT
+                COUNT(*) AS total,
+                SUM(CASE WHEN s.status = 'completed' THEN 1 ELSE 0 END) AS completed
+            FROM subtasks s
+            JOIN tasks t ON s.task_id = t.id
+            WHERE s.task_id = ? AND t.user_id =?
+            `,
+            [taskId, userId]           
+        ); 
+
+        const total = rows[0].total || 0;
+        const completed = rows[0].completed || 0;
+
+        let newStatus = "pending";
+
+        if (total > 0 && completed === total ) {
+            newStatus = "completed";
+        } else if (completed > 0) {
+            newStatus = "in_progress";
+        }
+
+        await db.query(
+            "UPDATE tasks SET status = ? WHERE id = ? AND user_id = ?",
+            [newStatus, taskId, userId]
+        );
+
+        return { total, completed, newStatus}
+    },
+    
 };

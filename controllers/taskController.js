@@ -8,6 +8,20 @@ module.exports = {
         try {
             const tasks = await taskModel.getTasksByUser(req.session.userId);
             
+            for (let task of tasks) {
+                const progress = await taskModel.getTaskProgressBySubtasks(
+                    task.id,
+                    req.session.userId
+                );
+
+                const total = progress.total || 0;
+                const completed = progress.completed || 0;
+
+                task.progress = total
+                    ? Math.round((completed / total) * 100)
+                    : 0;
+            }
+
             let logs = [];
 
             if (req.session.focusStart) {
@@ -127,6 +141,54 @@ module.exports = {
                 "pending"
             );
             res.redirect("/tasks")
+        } catch (err) {
+            next(err);
+        }
+    },
+
+    // POST /tasks/:taskId/subtask/:subtaskId/complete
+    completeSubtask: async (req, res, next) => {
+        try {
+
+            const { taskId, subtaskId } = req.params
+
+            await taskModel.updateSubtaskStatus(
+                subtaskId,
+                taskId,
+                req.session.userId,
+                "completed"
+            );
+
+            await taskModel.recalculateTaskStatusFromSubtasks(
+                taskId,
+                req.session.userId
+            );
+
+            res.redirect(`/tasks/${taskId}`)
+        } catch (err) {
+            next(err);
+        }
+    },
+
+    // POST /tasks/:taskId/subtask/:subtaskId/undo
+    undoSubtask: async (req, res, next) => {
+        try {
+
+            const { taskId, subtaskId } = req.params
+
+            await taskModel.updateSubtaskStatus(
+                subtaskId,
+                taskId,
+                req.session.userId,
+                "pending"
+            );
+
+            await taskModel.recalculateTaskStatusFromSubtasks(
+                taskId,
+                req.session.userId
+            );
+
+            res.redirect(`/tasks/${taskId}`)
         } catch (err) {
             next(err);
         }

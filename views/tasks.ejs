@@ -60,7 +60,20 @@
       </a>
 
       (<%= task.priority %>)
+
+      <p style="margin: 5px 0;">
+        Progress: <%= task.progress %>%
+      </p>
       
+      <div style="width: 150px; background: #eee; border-radius: 6px;">
+        <div style ="
+          width: <%= task.progress %>%;
+          background: #7c3aed;
+          height: 8px;
+          border-radius: 6px;
+        "></div>
+      </div>
+
       <% if (task.status === "completed") { %>
         <span style="color: green; margin-left: 5px;">Completed</span>
       <% } else if (task.status === "in_progress") { %>
