@@ -22,25 +22,25 @@
     
     <div class="d-flex justify-content-center gap-2 mb-3">
       <% if (!session.focusPaused) { %>
-        <form action="/focus/pause" method="POST">
-          <button type="submit" class="btn btn-warning">Pause</button>
+        <form action="/focus/pause" method="POST" onclick="event.stopPropagation()">
+          <button type="submit" class="btn btn-warning" onclick="event.stopPropagation()">Pause</button>
         </form>
       <% } else { %>
         <p>Paused</p>
-        <form action="/focus/resume" method="POST">
-          <button type="submit" class="btn btn-success">Resume</button>
+        <form action="/focus/resume" method="POST" onclick="event.stopPropagation()">
+          <button type="submit" class="btn btn-success" onclick="event.stopPropagation()">Resume</button>
         </form>
       <% } %>
  
-      <form action="/focus/end" method="POST">
-        <button type="submit" class="btn btn-danger">End Focus</button>
+      <form action="/focus/end" method="POST" onclick="event.stopPropagation()">
+        <button type="submit" class="btn btn-danger" onclick="event.stopPropagation()">End Focus</button>
       </form>
     </div>
 
     <div class="mt-3">
       <h6 class="text-muted">Distraction Log</h6>
 
-      <form action="/distraction/add" method="POST" class="d-flex gap-2 justify-content-center mb-2">
+      <form action="/distraction/add" method="POST" class="d-flex gap-2 justify-content-center mb-2" onclick="event.stopPropagation()">
         <input
           type="text"
           name="content"
@@ -48,7 +48,7 @@
           placeholder="Write distraction and continue..."
           required autofocus
         >
-        <button type="submit" class="btn btn-outline-light">Add</button>
+        <button type="submit" class="btn btn-outline-light" onclick="event.stopPropagation()">Add</button>
       </form>
 
       <% if (logs && logs.length > 0) { %>
@@ -74,16 +74,21 @@
   <% tasks.forEach(task => { %>
     <div class="col-md-6 col-lg-4">
 
-      <div class="card p-3 h-100">
+      <div 
+        class="card p-3 h-100 task-card"
+        onclick="window.location='/tasks/<%= task.id %>'"
+      >
         
         <h5 class="fw-semibold mb-2">
+          <a href="/tasks/<%= task.id %>" class="text-decoration-none">
           <% if (task.status === "completed") { %>
             <span class="text-decoration-line-through opacity-50">
               <%= task.title %>
             </span>
           <% } else { %> 
             <%= task.title %>
-          <% } %> 
+          <% } %>
+          </a> 
         </h5>
         
         <span class="badge bg-secondary mb-2 text-capitalize">
@@ -93,7 +98,7 @@
         <% if (task.status === "completed") { %>
           <span class="text-success small mb-2">Completed</span>
         <% } else if (task.status === "in_progress") { %>
-          <span class="text-warning small mb-2"></span>In Progress</span>
+          <span class="text-warning small mb-2">In Progress</span>
         <% } %>
 
         <div class="mb-2">
@@ -105,20 +110,20 @@
         
         <div class="mt-auto">
 
-          <div class="d-flex flex-warp gap-2">
+          <div class="d-flex flex-wrap gap-2">
             
             <% if (task.status === "completed") { %>  
-              <form action="/tasks/<%= task.id %>/undo" method="POST">
-                <button class="btn btn-outline-light btn-sm">Undo</button>
+              <form action="/tasks/<%= task.id %>/undo" method="POST" onclick="event.stopPropagation()">
+                <button class="btn btn-outline-light btn-sm" onclick="event.stopPropagation()">Undo</button>
               </form>
             <% } else { %>
-              <form action="/tasks/<%= task.id %>/complete" method="POST">
-                <button class="btn btn-success btn-sm">Done</button>
+              <form action="/tasks/<%= task.id %>/complete" method="POST" onclick="event.stopPropagation()">
+                <button class="btn btn-success btn-sm" onclick="event.stopPropagation()">Done</button>
               </form>
             <% } %>
               
-            <form action="/tasks/<%= task.id %>/delete" method="POST">
-              <button class="btn btn-danger btn-sm">Delete</button>
+            <form action="/tasks/<%= task.id %>/delete" method="POST" onclick="event.stopPropagation()">
+              <button class="btn btn-danger btn-sm" onclick="event.stopPropagation()">Delete</button>
             </form>
           
           </div>
@@ -126,20 +131,20 @@
           <div class="d-flex gap-2 mt-2">
             
             <% if (task.status === "completed" || session.focusStart) { %> 
-              <button class="btn btn-secondary btn-sm" disabled>Focus</button>
-              <button class="btn btn-secondary btn-sm" disabled>Pomodoro</button>
+              <button class="btn btn-secondary btn-sm" onclick="event.stopPropagation()" disabled >Focus</button>
+              <button class="btn btn-secondary btn-sm" onclick="event.stopPropagation()" disabled>Pomodoro</button>
             <% } else { %>
 
-              <form action="/focus/start" method="POST">
+              <form action="/focus/start" method="POST" onclick="event.stopPropagation()">
                 <input type="hidden" name="task_id" value="<%= task.id %>">
                 <input type="hidden" name="mode" value="focus">
-                <button class="btn btn-primary btn-sm">Focus</button>
+                <button class="btn btn-primary btn-sm" onclick="event.stopPropagation()">Focus</button>
               </form>
 
-              <form action="/focus/start" method="POST">
+              <form action="/focus/start" method="POST" onclick="event.stopPropagation()">
                 <input type="hidden" name="task_id" value="<%= task.id %>">
                 <input type="hidden" name="mode" value="pomodoro">
-                <button class="btn btn-outline-primary btn-sm">Pomodoro</button>
+                <button class="btn btn-outline-primary btn-sm" onclick="event.stopPropagation()">Pomodoro</button>
               </form>
 
             <% } %>

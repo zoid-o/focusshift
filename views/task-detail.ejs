@@ -1,58 +1,109 @@
-<h1><%= task.title %></h1>
+<%- include("partials/header") %>
 
-<p>Deadline: 
-  <% if (task.deadline) { %>
-    <%= new Date(task.deadline).toLocaleDateString("en-GB") %>
-  <% } else { %>
-    None
-  <% } %>
-</p>
+<div>
+  <a href="/tasks" class="btn btn-outline-light btn-sm mb-3">← Back</a>
 
-<h3>Subtasks</h3>
+  <h2 class="fw-bold mb-1"><%= task.title %></h2>
 
-<%
-  const total = subtasks.length;
-  const completed = subtasks.filter(s => s.status === "completed").length;
-  const percent = total ? Math.round ((completed / total) * 100) : 0;
-%>
-
-<p>Progress: <%= percent %>%</p>
-
-<div style="width: 200px; background: #eee; border-radius: 6px; overflow: hidden; margin-bottom: 15px;">
-  <div style="width: <%= percent %>%; background: #7c3aed; height: 10px;"></div>
+  <p class="text-muted">
+    Deadline: 
+    <% if (task.deadline) { %>
+      <%= new Date(task.deadline).toLocaleDateString("en-GB") %>
+    <% } else { %>
+      None
+    <% } %>
+  </p>
 </div>
 
-<ul>
+<div class="card p-4 mb-4">
+  
+  <h5 class="mb-3">Progress</h5>
+  <%
+    const total = subtasks.length;
+    const completed = subtasks.filter(s => s.status === "completed").length;
+    const percent = total ? Math.round ((completed / total) * 100) : 0;
+  %>
+
+  <div class="d-flex justify-content-between mb-2">
+    <span><%= completed %> / <%= total %> completed</span>
+    <strong><%= percent %>%</strong>
+  </div>
+
+  <div class="progress" style="height: 10px;">
+    <div class="progress-bar" style="width: <%= percent %>%"></div>
+  </div>
+
+</div>
+
+<div class="card p-4 mb-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="mb-3">Subtasks</h5>
+  </div>
+
   <% if (subtasks.length === 0) { %>
-    <li>No steps yet</li>
+    <p class="text-muted mb-0">No steps yet</p>
+  <% } else { %>
+    
+    <ul class="list-group list-group-flush">
+      
+      <% subtasks.forEach(sub => { %>
+        <li class="list-group-item bg-transparent border-0 d-flex justify-content-between align-items-center px-0">
+      
+          <div class="d-flex align-items-center gap-2">
+            
+            <% if (sub.status === "completed") { %>
+              <span class="text-decoration-line-through opacity-50">
+                <%= sub.description %>
+              </span>
+            <% } else { %>
+              <span class="fw-semibold"><%= sub.description %></span>
+            <% } %>
+          </div>
+
+          <div class="d-flex gap-2">
+            <% if (sub.status === "completed") { %>
+              <form action="/tasks/<%= task.id %>/subtasks/<%= sub.id %>/undo" method="POST">
+                <button class="btn btn-outline-light btn-sm">Undo</button>
+              </form>
+            <% } else { %>
+              <form action="/tasks/<%= task.id %>/subtasks/<%= sub.id %>/complete" method="POST">
+                <button class="btn btn-success btn-sm">Done</button>
+              </form>
+            <% } %>
+          </div>
+        
+        </li>
+      <% }) %>
+
+    </ul>
+
   <% } %>
 
-  <% subtasks.forEach(sub => { %>
-    <li>
-      <% if (sub.status === "completed") { %>
-        <span style="text-decoration: line-through; opacity: 0.6;">
-          <%= sub.description %>
-        </span>
-        <form action="/tasks/<%= task.id %>/subtasks/<%= sub.id %>/undo" method="POST" style="display:inline">
-          <button>Undo</button>
-        </form>
-      <% } else { %>
-        <span><%= sub.description %></span>
-        <form action="/tasks/<%= task.id %>/subtasks/<%= sub.id %>/complete" method="POST" style="display:inline">
-          <button>Done</button>
-        </form>
-      <% } %>
-    </li>
-  <% }) %>
-</ul>
+</div>
 
-<h3>Add Step</h3>
+<div class="card p-4"> 
+  
+  <h5 class="mb-3">Add Step</h5>
 
-<form method="POST" action="/tasks/subtasks">
-  <input type="hidden" name="task_id" value="<%= task.id %>">
-  <input type="text" name="description" placeholder="Step..." required>
-  <button type="submit">Add</button>
-</form>
+  <form method="POST" action="/tasks/subtasks" class="d-flex gap-2">
+    
+    <input type="hidden" name="task_id" value="<%= task.id %>">
+    
+    <input 
+      type="text" 
+      name="description"
+      class="form-control" 
+      placeholder="Break task into steps..." 
+      required
+    >
+    
+    <button type="submit" class="btn btn-primary">
+      Add
+    </button>
 
-<br>
-<a href="/tasks">← Back</a>
+  </form>
+
+</div>
+
+<%- include("partials/footer") %>

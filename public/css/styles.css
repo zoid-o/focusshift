@@ -32,6 +32,51 @@ body {
     color: #ddd6fe
 }
 
+.card .fw-semibold {
+    color: #ffffff
+}
+
+.text-muted {
+    color: #a78bfa !important;
+}
+
+.task-card {
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.task-card:hover {
+    transform: translateY(-6px) scale(1.02) !important;
+    box-shadow: 0 20px 45px rgba(124, 58, 237, 0.6) !important;
+    border: 1px solid #c084fc !important;
+    background: #22103a;
+}
+
+
+.task-card:active {
+    transform: scale(0.98);
+}
+
+.task-card h5 {
+    color:#ffffff;
+}
+
+.task-card small {
+    color: #c4b5fd
+}
+
+.task-card span {
+    color: #e9d5ff;
+}
+
+.task-card a {
+    color:#ffffff;
+}
+.task-card a:hover {
+    color:#c084fc;
+}
+
 /* Buttons */
 .btn-primary {
   background-color: #7c3aed;
@@ -74,7 +119,7 @@ body {
 }
 
 .list-group-item {
-    transition: all 0.2 ease;
+    transition: all 0.2s ease;
 }
 
 .list-group-item:hover {
