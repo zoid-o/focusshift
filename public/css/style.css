@@ -42,3 +42,17 @@ body {
 .badge.bg-secondary {
   background-color: #4c1d95 !important;
 }
+
+@media (max-width: 768px) {
+    .card {
+        padding: 1rem !important;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .display-5 {
+        font-size: 2rem;
+    }
+}
