@@ -162,4 +162,18 @@ module.exports = {
         return { total, completed, newStatus}
     },
     
+    getCalendarTasks: async (userId) => {
+        const [rows] = await db.query(
+            `
+            SELECT id, title, deadline, priority, status
+            FROM tasks
+            WHERE user_id =?
+                AND deadline IS NOT NULL
+            ORDER BY deadline ASC
+            `,
+            [userId]
+        );
+
+        return rows;
+    }
 };

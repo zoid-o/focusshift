@@ -1,0 +1,30 @@
+<h1>Calendar View</h1>
+
+<a href="/dashboard">Dashboard</a> |
+<a href="/tasks">Tasks</a> |
+<a href="/logout">Logout</a>
+
+<hr>
+
+<% const dates = Object.keys(groupedTasks); %>
+
+<% if (dates.length === 0) { %>
+    <p>No upcoming deadlines</p>
+<% } else { %>
+    <% dates.forEach(date => { %>
+        <h2><%= date %></h2>
+        <ul>
+            <% groupedTasks[date].forEach(task => { %>
+                <li>
+                    <a href="/tasks/<%= task.id %>"><%= task.title %></a>
+                    (<%= task.priority %>)
+                    <% if (task.status === "completed") { %>
+                        <span style="color: green;">Completed</span>
+                    <% } else if (task.status === "in_progress") { %>
+                        <span style="color: orange;">In Progress</span>
+                    <% } %>
+                </li>
+            <% }) %>
+        </ul>
+    <% }) %>
+<% } %>

@@ -20,6 +20,10 @@ router.get("/status", async (req, res, next) => {
 // Public Pages
 // ----------------------------------
 
+router.get("/", (req, res) => {
+  res.redirect("/dashboard")
+});
+
 // Landing page
 router.get("/dashboard", async (req, res, next) => {
   try {
@@ -73,6 +77,37 @@ router.get("/dashboard", async (req, res, next) => {
       weeklyCompleted,
       weeklyPercent
     });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.get("/calendar", async (req, res, next) => {
+  try {
+    if (!req.session.userId) {
+      return res.redirect("/login")
+    }
+  
+
+  const taskModel = require("../models/taskModel");
+  const userId = req.session.userId;
+
+  const calendarTasks = await taskModel.getCalendarTasks(userId);
+
+  const groupedTasks = {};
+
+  calendarTasks.forEach(task => {
+    const dateKey = new Date(task.deadline).toISOString().split("T")[0];
+
+    if (!groupedTasks[dateKey]) {
+      groupedTasks[dateKey] = [];
+    }
+
+    groupedTasks[dateKey].push(task);
+  });
+
+  res.render("calendar", { groupedTasks });
+
   } catch (err) {
     next(err);
   }
