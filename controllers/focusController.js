@@ -23,6 +23,9 @@ module.exports = {
             // Save start time in session
             req.session.focusStart = Date.now();
             req.session.focusTask = task_id || null;
+            req.session.focusPaused = false;
+            req.session.pauseStart = null;
+            req.session.totalPausedTime = 0;
 
             if (mode === "pomodoro") {
                 req.session.focusDuration = 25;
@@ -38,6 +41,32 @@ module.exports = {
         }
     },
 
+    // POST /focus/pause
+    pauseFocus: (req, res) => {
+        if (!req.session.focusStart || req.session.focusPaused) {
+            return res.redirect("/tasks");
+        }
+
+        req.session.focusPaused = true;
+        req.session.pauseStart = Date.now();
+
+        res.redirect("/tasks")
+    },
+
+    resumeFocus: (req, res) => {
+        if (!req.session.focusPaused) {
+            return res.redirect("/tasks");
+        }
+
+        const pauseDuration = Date.now() - req.session.pauseStart;
+
+        req.session.totalPausedTime += pauseDuration;
+        req.session.focusPaused = false;
+        req.session.pauseStart = null;
+
+        res.redirect("/tasks")
+    },
+
     // POST /focus/end
     endFocus: async (req, res, next) => {
         try {
@@ -49,6 +78,7 @@ module.exports = {
                
             const end = Date.now();
 
+            const paused = req.session.totalPausedTime || 0;
             const durationMs = end - start;
             const durationMinutes = Math.round(durationMs / 60000);
 
@@ -60,6 +90,9 @@ module.exports = {
 
             delete req.session.focusStart;
             delete req.session.focusTask;
+            delete req.session.focusPaused;
+            delete req.session.pauseStart;
+            delete req.session.totalPausedTime;
 
             res.redirect("/tasks");
 

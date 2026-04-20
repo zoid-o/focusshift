@@ -1,7 +1,9 @@
-function startTimer(startTime, durationMinutes) {
+function startTimer(startTime, durationMinutes, totalPauseTime = 0, isPaused = false) {
     function updateTimer() {
-        const now = Date.now();
+        
+        if (isPaused) return; 
 
+        const now = Date.now();
         let diff;
 
         if (durationMinutes) {
@@ -11,12 +13,12 @@ function startTimer(startTime, durationMinutes) {
             if (diff <= 0) {
                 document.getElementById("timer").textContent = "00:00:00";
 
-                document.querySelector(`form[action="/focus/end]"`).submit();
+                document.querySelector(`form[action="/focus/end]`).submit();
                 return;
             }
 
         } else {
-            diff = now - startTime;
+            diff = now - startTime - totalPauseTime;
         }    
         
         const totalSeconds = Math.floor(diff / 1000);
