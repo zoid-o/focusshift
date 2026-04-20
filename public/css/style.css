@@ -16,6 +16,22 @@ body {
   color: #ede9fe;
 }
 
+.card h4 {
+    color:#e9d5ff;
+}
+
+.card strong {
+    color: #ffffff
+}
+
+.card small {
+    color: #c4b4fd
+}
+
+.card p {
+    color: #ddd6fe
+}
+
 /* Buttons */
 .btn-primary {
   background-color: #7c3aed;
@@ -55,4 +71,13 @@ body {
     .display-5 {
         font-size: 2rem;
     }
+}
+
+.list-group-item {
+    transition: all 0.2 ease;
+}
+
+.list-group-item:hover {
+    background: rgba(124, 58, 247, 0.15);
+    border-radius: 6px;
 }

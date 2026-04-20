@@ -28,10 +28,10 @@
                 <% } else { %>
                     <ul class="list-group list-group-flush">
                         <% upcomingTasks.forEach(task => { %>
-                            <li class="list-group-item bg-transparent text-light px-0">
-                                <strong><%= task.title %></strong><br>
+                            <li class="list-group-item bg-transparent px-0 border-0">
+                                <div class="fw-semibold mb-1"><%= task.title %></div>
                                     <small>
-                                    Due: 
+                                    <i class="bi bi-calender-event me-1"></i> 
                                     <%= new Date(task.deadline).toLocaleDateString("en-GB") %>
                                 </small>
                             </li>
@@ -54,9 +54,11 @@
                 <% } else { %>
                     <ul class="list-group list-group-flush">
                         <% activeTasks.forEach(task => { %>
-                            <li class="list-group-item bg-transparent text-light px-0">
-                                <strong><%= task.title %></strong><br>
-                                <span class="badge bg-secondary ms-2 text-capitalize"><%= task.priority %></span>
+                            <li class="list-group-item bg-transparent px-0 border-0">
+                                <div class="fw-semibold mb-1"><%= task.title %></div>
+                                <span class="badge bg-secondary ms-2 text-capitalize">
+                                    <%= task.priority %>
+                                </span>
                             </li>
                         <% }) %>
                     </ul>
