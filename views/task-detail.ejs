@@ -2,6 +2,18 @@
 
 <p>Deadline: <%= task.deadline || "None" %></p>
 
+<% 
+  const total = subtasks.length;
+  const completed = subtasks.filter(s => s.satus === "completed").length;
+  const percent = total ? Math.round((completed / total) * 100) : 0;
+%>
+
+<p>Progress: <%= percent %>%</p>
+
+<div style="width: 200px; background: #eee;">
+  <div style="width: <%= percent %>%; background: #7c3aed; height: 10px"></div>
+</div>
+
 <h3>Subtasks</h3>
 
 <ul>
