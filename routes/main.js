@@ -1,6 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const db = require("../models/db");
+const requireAuth = require("../middleware/auth");
 
 // ----------------------------------
 // System status / DB check
@@ -82,7 +83,7 @@ router.get("/dashboard", async (req, res, next) => {
   }
 });
 
-router.get("/calendar", async (req, res, next) => {
+router.get("/calendar", requireAuth, async (req, res, next) => {
   try {
     if (!req.session.userId) {
       return res.redirect("/login")
