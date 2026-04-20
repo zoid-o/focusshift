@@ -1,4 +1,4 @@
-function startTimer(startTime, durationMinutes, totalPauseTime = 0, isPaused = false) {
+function startTimer(startTime, durationMinutes, totalPausedTime = 0, isPaused = false) {
     function updateTimer() {
         
         if (isPaused) return; 
@@ -18,7 +18,7 @@ function startTimer(startTime, durationMinutes, totalPauseTime = 0, isPaused = f
             }
 
         } else {
-            diff = now - startTime - totalPauseTime;
+            diff = now - startTime - totalPausedTime;
         }    
         
         const totalSeconds = Math.floor(diff / 1000);
