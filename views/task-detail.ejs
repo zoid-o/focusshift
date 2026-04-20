@@ -1,20 +1,26 @@
 <h1><%= task.title %></h1>
 
-<p>Deadline: <%= task.deadline || "None" %></p>
+<p>Deadline: 
+  <% if (task.deadline) { %>
+    <%= new Date(task.deadline).toLocaleDateString("en-GB") %>
+  <% } else { %>
+    None
+  <% } %>
+</p>
 
-<% 
+<h3>Subtasks</h3>
+
+<%
   const total = subtasks.length;
-  const completed = subtasks.filter(s => s.satus === "completed").length;
-  const percent = total ? Math.round((completed / total) * 100) : 0;
+  const completed = subtasks.filter(s => s.status === "completed").length;
+  const percent = total ? Math.round ((completed / total) * 100) : 0;
 %>
 
 <p>Progress: <%= percent %>%</p>
 
-<div style="width: 200px; background: #eee;">
-  <div style="width: <%= percent %>%; background: #7c3aed; height: 10px"></div>
+<div style="width: 200px; background: #eee; border-radius: 6px; overflow: hidden; margin-bottom: 15px;">
+  <div style="width: <%= percent %>%; background: #7c3aed; height: 10px;"></div>
 </div>
-
-<h3>Subtasks</h3>
 
 <ul>
   <% if (subtasks.length === 0) { %>
@@ -31,6 +37,7 @@
           <button>Undo</button>
         </form>
       <% } else { %>
+        <span><%= sub.description %></span>
         <form action="/tasks/<%= task.id %>/subtasks/<%= sub.id %>/complete" method="POST" style="display:inline">
           <button>Done</button>
         </form>
