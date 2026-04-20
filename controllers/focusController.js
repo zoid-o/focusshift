@@ -79,7 +79,7 @@ module.exports = {
             const end = Date.now();
 
             const paused = req.session.totalPausedTime || 0;
-            const durationMs = end - start;
+            const durationMs = end - start - paused;
             const durationMinutes = Math.round(durationMs / 60000);
 
             await focusModel.createSession(

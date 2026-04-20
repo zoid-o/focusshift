@@ -13,7 +13,7 @@ function startTimer(startTime, durationMinutes, totalPausedTime = 0, isPaused = 
             if (diff <= 0) {
                 document.getElementById("timer").textContent = "00:00:00";
 
-                document.querySelector(`form[action="/focus/end]`).submit();
+                document.querySelector(`form[action="/focus/end"]`).submit();
                 return;
             }
 
