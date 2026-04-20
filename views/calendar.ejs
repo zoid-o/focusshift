@@ -6,7 +6,7 @@
 
 <hr>
 
-<% const dates = Object.keys(groupedTasks); %>
+<% const dates = Object.keys(groupedTasks).sort(); %>
 
 <% if (dates.length === 0) { %>
     <p>No upcoming deadlines</p>
