@@ -93,6 +93,8 @@ module.exports = {
             delete req.session.focusPaused;
             delete req.session.pauseStart;
             delete req.session.totalPausedTime;
+            delete req.session.focusDuration;
+            delete req.session.focusMode;
 
             res.redirect("/tasks");
 
