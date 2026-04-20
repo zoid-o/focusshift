@@ -7,7 +7,7 @@ module.exports = {
     startFocus: async (req, res, next) => {
         try {
             if (req.session.focusStart) {
-                return res.send("Focus session already running");
+                return res.redirect("/tasks");
             }
 
             const { task_id, mode } = req.body;
