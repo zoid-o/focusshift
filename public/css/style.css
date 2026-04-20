@@ -34,3 +34,11 @@ body {
 .progress-bar {
   background: #c084fc;
 }
+
+.list-group-item {
+  border-color: #7c3aed !important;
+}
+
+.badge.bg-secondary {
+  background-color: #4c1d95 !important;
+}

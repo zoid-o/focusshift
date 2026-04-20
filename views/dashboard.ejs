@@ -1,100 +1,129 @@
-<h1>FocusShift Dashboard</h1>
+<%- include("partials/header") %>
+
+<div class="text-center mb-4">
+    <h1 class="display-5 fw-bold">FocusShift</h1>
+
+    <% if (guest) { %>
+        <p class="lead">A study support support tool for tasks, focus, and time awareness.</p>
+        <a href="/register" class="btn btn-primary btn-lg me-2">Get Started</a>
+        <a href="/login" class="btn btn-outline-light btn-lg">Login</a>
+    <% } else { %>
+        <p class="lead">Stay on top of deadlines, track progress, and start focused work sessions.</p>
+    <% } %>  
+</div>
 
 <% if (guest) { %>
-    <h2> Welcome to FocusShift </h2>
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm p-3">
+                <h4 class="mb-3">Upcoming Deadlines</h4>
+                
+                <% const upcomingTasks = tasks 
+                    .filter(t => t.deadline && t.status !== "completed")
+                    .sort((a, b) => new Date(a.deadline) - new Date(b.deadline))
+                    .slice(0,3); %>
+
+                <% if (upcomingTasks.length === 0) { %>
+                    <p class="mb-0">No upcoming deadlines.</p>
+                <% } else { %>
+                    <ul class="list-group list-group-flush">
+                        <% upcomingTasks.forEach(task => { %>
+                            <li class="list-group-item bg-transparent text-light px-0">
+                                <strong><%= task.title %></strong><br>
+                                    <small>
+                                    Due: 
+                                    <%= new Date(task.deadline).toLocaleDateString("en-GB") %>
+                                </small>
+                            </li>
+                        <% }) %>
+                    </ul>   
+                <% } %>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm p-3">
+                <h4 class="mb-3">Active Tasks</h4>
+
+                <% const activeTasks = tasks
+                    .filter(t => t.status !== "completed")
+                    .slice(0, 5); %>
+                
+                <% if (activeTasks.length === 0) { %>
+                    <p class="mb-0">No active tasks.</p>
+                <% } else { %>
+                    <ul class="list-group list-group-flush">
+                        <% activeTasks.forEach(task => { %>
+                            <li class="list-group-item bg-transparent text-light px-0">
+                                <strong><%= task.title %></strong><br>
+                                <span class="badge bg-secondary ms-2 text-capitalize"><%= task.priority %></span>
+                            </li>
+                        <% }) %>
+                    </ul>
+                <% } %>
+            </div>
+        </div>
+
+
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm p-3">
+                <h4 class="mb-3">Progress</h4>
+
+                <p class="mb-1">Total Session: <strong><%= totalSessions = sessions.length %></strong></p>
+                <p class="mb-1">Total Focus time: <strong><%= totalMinutes = sessions.reduce((sum ,s) => sum + s.duration_minutes, 0) %> mins</strong></p>
+                <p class="mb-1">Total Tasks: <strong><%= totalTasks %></strong></p>
+                <p class="mb-3">Completed Tasks: <strong><%= completeTask %></strong></p>
+                
+                <div class="progress mb-2" style="height: 28;">
+                    <div 
+                        class="progress-bar fw-semibold"
+                        role="progressbar"
+                        style="width: <%= progressPercent %>%;"
+                        aria-valuenow="<%= progressPercent %>"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                    >
+                        <%= progressPercent %>%
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm p-3">
+                <h4 class="mb-3">This Week</h4>
+
+                <p class="mb-1">Tasks this week: <strong><%= weeklyTotal %></strong></p>
+                <p class="mb-3">Completed Tasks: <strong><%= completeTask %></strong></p>
+                
+                <div class="progress mb-2" style="height: 28;">
+                    <div 
+                        class="progress-bar fw-semibold"
+                        role="progressbar"
+                        style="width: <%= weeklyPercent %>%;"
+                        aria-valuenow="<%= weeklyPercent %>"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                    >
+                        <%= weeklyPercent %>%
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="card shadow-sm p-4 text-center">
+                <h4 class="mb-3">Quick Focus</h4>
+                <p class="mb-1">Start a focus session right away without opening a task first.</p>
+                
+                <form action="/focus/start" method="POST">
+                    <input type="hidden" name="mode" value="quick">
+                    <button type="submit">Start Focus</button>
+                </form>
+            </div>
+        </div>
+
+  </div>
 <% } %>
 
-<% if (session.userId) { %>
-    <a href="/tasks">Tasks</a> |
-    <a href="/calendar">Calendar</a> |
-    <a href="/logout">Logout</a>
-<% } else { %>
-    <a href="/login">Login</a> 
-    <a href="/register">Register</a> 
-<% } %>
-
-<hr>
-
-<h2>Upcoming Deadlines</h2>
-<ul>
-    <% tasks
-        .filter(t => t.deadline && t.status !== "completed")
-        .sort((a, b) => new Date(a.deadline) - new Date(b.deadline))
-        .slice(0,3)
-        .forEach(task => { %>
-      
-        <li>
-            <%= task.title %>
-            <% if (task.deadline) { %>
-                (Due: <%= task.deadline %>)
-            <% } %>
-        </li>
-    <% }) %>
-</ul>
-
-<hr>
-
-<h2>Tasks</h2>
-<ul>
-    <% tasks
-        .filter(t => t.status !== "completed")
-        .slice(0, 5)
-        .forEach(task => { %>
-        <li><%= task.title %></li>
-    <% }) %>
-</ul>
-
-<hr>
-
-<h2>Progress</h2>
-
-<%
-    const totalSessions = sessions.length;
-    const totalMinutes = sessions.reduce((sum, s) => sum + s.duration_minutes, 0);
-%>
-
-<p>Total Session: <%= totalSessions %></p>
-<p>Total Focus time: <%= totalMinutes %></p>
-<p>Total Tasks: <%= totalTasks %></p>
-<p>Completed Tasks: <%= completeTask %></p>
-<p>Progress: <%= progressPercent%>%</p>
-
-<div style="width: 100; background: #eee; border-radius: 8; overflow: hidden;">
-    <div style="
-        width: <%= progressPercent %>%;
-        background: #4caf50;
-        color: white;
-        text-align: center;
-        padding: 5px 0;
-    ">
-        <%= progressPercent %>%
-    </div>
-</div>
-
-<h3>This Week</h3>
-
-<p>Tasks this week: <%= weeklyTotal %></p>
-<p>Completed this week: <%= weeklyCompleted%></p>
-<p>Weekly Progress: <%= weeklyPercent %>%</p>
-
-<div style="width: 100; background: #eee; border-radius: 8; overflow: hidden;">
-    <div style="
-        width: <%= weeklyPercent %>%;
-        background: #4caf50;
-        color: white;
-        text-align: center;
-        padding: 5px 0;
-    ">
-        <%= weeklyPercent %>%
-    </div>
-</div>
-
-
-<hr>
-
-<h2>Quick Start</h2>
-
-<form action="/focus/start" method="POST">
-    <input type="hidden" name="mode" value="quick">
-    <button type="submit">Start Focus</button>
-</form>
+<%- include("partials/footer") %>
