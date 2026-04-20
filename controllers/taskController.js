@@ -52,6 +52,10 @@ module.exports = {
         try {
             const { title, deadline, priority } = req.body;
 
+            if (!title || title.trim() === "") {
+                return res.redirect("/tasks/new")
+            }
+
             const taskId = await taskModel.createTask(
                 req.session.userId,
                 title,
