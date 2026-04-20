@@ -12,6 +12,10 @@ module.exports = {
 
             const { task_id, mode } = req.body;
 
+            if (!task_id && mode !== "quick") {
+                return res.redirect("/tasks");
+            }
+
             if (task_id) {
                 await taskModel.updateTaskStatus(
                     task_id,
