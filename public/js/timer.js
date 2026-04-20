@@ -8,7 +8,7 @@ function startTimer(startTime, durationMinutes, totalPausedTime = 0, isPaused = 
 
         if (durationMinutes) {
             const endTime = startTime + durationMinutes * 60000;
-            diff = endTime - now;
+            diff = endTime - now + totalPausedTime;
 
             if (diff <= 0) {
                 document.getElementById("timer").textContent = "00:00:00";
