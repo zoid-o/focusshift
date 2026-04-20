@@ -97,6 +97,10 @@ module.exports = {
         try {
             const { task_id, description } = req.body;
 
+            if (!description || description.trim() === "") {
+                return res.redirect(`/tasks/${task_id}`);
+            }
+
             await taskModel.createSubtask(
                 task_id,
                 req.session.userId, 
