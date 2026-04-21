@@ -1,9 +1,12 @@
-function startTimer(startTime, durationMinutes, totalPausedTime = 0, isPaused = false) {
+function startTimer(startTime, durationMinutes, totalPausedTime = 0, isPaused = false, pauseStart = null) {
     function updateTimer() {
         
-        if (isPaused) return; 
+        let now = Date.now();
+        
+        if (isPaused && pauseStart) {
+            now = pauseStart;
+        } 
 
-        const now = Date.now();
         let diff;
 
         if (durationMinutes) {

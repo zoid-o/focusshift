@@ -168,7 +168,8 @@
     <%= session.focusStart %>,
     <%= session.focusDuration || "null" %>,
     <%= session.totalPausedTime || 0 %>,
-    <%= session.focusPaused ? "true" : "false" %>
+    <%= session.focusPaused ? "true" : "false" %>,
+    <%= session.pauseStart || "null" %>
   );
 </script>
 <% } %>
