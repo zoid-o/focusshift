@@ -44,8 +44,14 @@ module.exports = {
                 password_hash
             });
 
-            // Redirects to login on success
-            res.redirect(`${basePath}/login`);
+            // Get the newly created user
+            const user = await userModel.findByUsername(username);
+
+            // Auto login (set session)
+            req.session.userId = user.id;
+            req.session.username = user.username;
+
+            res.redirect(`${basePath}/dashboard`);
             
         } catch (err) {
             err.status = 500;
