@@ -1,15 +1,35 @@
-<h1>Create Task</h1>
+<%- include("partials/header") %>
 
-<form method="POST" action="/tasks">
-  <input type="text" name="title" placeholder="Task title" required>
-  <input type="date" name="deadline">
-  <label>Priority:</label>
-  <select name="priority">
-    <option value="low">Low</option>
-    <option value="medium" selected>Medium</option>
-    <option value="high">High</option>
-  </select>
-  <button type="submit">Create</button>
-</form>
+<div class="d-flex justify-content-center">
 
-<a href="/tasks">← Back</a>
+  <div class="card p-4" style="max-width: 500px; width: 100%;">
+    
+    <h3 class="fw-bold mb-3">Create Task</h3>
+
+    <form method="POST" action="/tasks" class="d-flex flex-column gap-3">
+      <input type="text" name="title" class="form-control" placeholder="Task title" required>
+      <input type="date" name="deadline" class="form-control">
+      
+      <div>
+        <label class="mb-1">Priority:</label>
+        <select name="priority" class="form-select">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+      
+      <button type="submit" class="btn btn-primary">
+        Create
+      </button>
+    </form>
+    
+    <a href="/tasks" class="btn btn-outline-light btn-sm mt-3">
+      ← Back
+    </a>
+
+  </div>  
+
+</div>  
+
+<%- include("partials/footer") %>
