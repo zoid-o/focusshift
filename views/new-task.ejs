@@ -6,7 +6,7 @@
     
     <h3 class="fw-bold mb-3">Create Task</h3>
 
-    <form method="POST" action="<%= basePath %>/tasks" class="d-flex flex-column gap-3">
+    <form method="POST" action="/tasks" class="d-flex flex-column gap-3">
       <input type="text" name="title" class="form-control" placeholder="Task title" required>
       <input type="date" name="deadline" class="form-control">
       
@@ -24,7 +24,7 @@
       </button>
     </form>
     
-    <a href="<%= basePath %>/tasks" class="btn btn-outline-light btn-sm mt-3">
+    <a href="/tasks" class="btn btn-outline-light btn-sm mt-3">
       ← Back
     </a>
 

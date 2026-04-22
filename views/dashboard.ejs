@@ -5,8 +5,8 @@
 
     <% if (guest) { %>
         <p class="lead">A study support support tool for tasks, focus, and time awareness.</p>
-        <a href="<%= basePath %>/register" class="btn btn-primary btn-lg me-2">Get Started</a>
-        <a href="<%= basePath %>/login" class="btn btn-outline-light btn-lg">Login</a>
+        <a href="/register" class="btn btn-primary btn-lg me-2">Get Started</a>
+        <a href="/login" class="btn btn-outline-light btn-lg">Login</a>
     <% } else { %>
         <p class="lead">Stay on top of deadlines, track progress, and start focused work sessions.</p>
     <% } %>  
@@ -118,7 +118,7 @@
                 <h4 class="mb-3">Quick Focus</h4>
                 <p class="mb-1">Start a focus session right away without opening a task first.</p>
                 
-                <form action="<%= basePath %>/focus/start" method="POST">
+                <form action="/focus/start" method="POST">
                     <input type="hidden" name="mode" value="quick">
                     <button type="submit" class="btn btn-primary btn-lg">
                         Start Focus
