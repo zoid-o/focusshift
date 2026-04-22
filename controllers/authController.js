@@ -101,7 +101,7 @@ module.exports = {
             req.session.username = user.username;
 
             // Redirect user to intended page or home
-            const redirectTo = req.session.redirectTo || "/dashboard";
+            const redirectTo = req.session.redirectTo || `${res.basePath}/dashboard`;
             delete req.session.redirectTo;
 
             res.redirect(res.basePath + redirectTo);

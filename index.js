@@ -42,16 +42,16 @@ app.use((req, res, next) => {
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
-app.use(basePath, express.static(path.join(__dirname, "public")));
+app.use(express.static(path.join(__dirname, "public")));
 
 // ----------------
 // Routes
 // ----------------
-app.use(basePath, require("./routes/main"));
-app.use(basePath, require("./routes/auth"));
-app.use(`${basePath}/tasks`, require("./routes/tasks"));
-app.use(`${basePath}/focus`, require("./routes/focus"));
-app.use(`${basePath}/distraction`, require("./routes/distraction"));
+app.use("/", require("./routes/main"));
+app.use("/", require("./routes/auth"));
+app.use("/tasks", require("./routes/tasks"));
+app.use("/focus", require("./routes/focus"));
+app.use("/distraction", require("./routes/distraction"));
 
 // TEMP TEST ROUTE
 app.get("/health", (req, res) => {
