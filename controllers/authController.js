@@ -1,7 +1,6 @@
 const bcrypt = require("bcrypt");
 const userModel = require("../models/userModel");
 const { validationResult } = require('express-validator');
-const basePath = process.env.APP_BASE_PATH || "";
 
 module.exports = {
 
@@ -51,7 +50,7 @@ module.exports = {
             req.session.userId = user.id;
             req.session.username = user.username;
 
-            res.redirect(`${basePath}/dashboard`);
+            res.redirect(`${res.basePath}/dashboard`);
             
         } catch (err) {
             err.status = 500;
@@ -122,7 +121,7 @@ module.exports = {
                 err.publicMessage = "Logout failed.";
                 return next(err);
             }
-            res.redirect(`${basePath}/dashboard`);
+            res.redirect(`${res.basePath}/dashboard`);
         })
     }
 };

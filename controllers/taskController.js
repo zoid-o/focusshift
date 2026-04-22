@@ -63,7 +63,7 @@ module.exports = {
                 priority
             );
 
-            res.redirect(`/tasks/${taskId}`)
+            res.redirect(`${res.basePath}/tasks/${taskId}`)
         } catch (err) {
             next(err);
         }
@@ -98,7 +98,7 @@ module.exports = {
             const { task_id, description } = req.body;
 
             if (!description || description.trim() === "") {
-                return res.redirect(`/tasks/${task_id}`);
+                return res.redirect(`${res.basePath}/tasks/${task_id}`);
             }
 
             await taskModel.createSubtask(
@@ -107,7 +107,7 @@ module.exports = {
                 description
             );
 
-            res.redirect(`/tasks/${task_id}`);
+            res.redirect(`${res.basePath}/tasks/${task_id}`);
         } catch (err) {
         next(err);
         }
@@ -172,7 +172,7 @@ module.exports = {
                 req.session.userId
             );
 
-            res.redirect(`/tasks/${taskId}`)
+            res.redirect(`${res.basePath}/tasks/${taskId}`)
         } catch (err) {
             next(err);
         }
@@ -196,7 +196,7 @@ module.exports = {
                 req.session.userId
             );
 
-            res.redirect(`/tasks/${taskId}`)
+            res.redirect(`${res.basePath}/tasks/${taskId}`)
         } catch (err) {
             next(err);
         }

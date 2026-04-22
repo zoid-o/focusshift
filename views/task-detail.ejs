@@ -1,7 +1,7 @@
 <%- include("partials/header") %>
 
 <div>
-  <a href="/tasks" class="btn btn-outline-light btn-sm mb-3">← Back</a>
+  <a href="<%= basePath %>/tasks" class="btn btn-outline-light btn-sm mb-3">← Back</a>
 
   <h2 class="fw-bold mb-1"><%= task.title %></h2>
 
@@ -63,11 +63,11 @@
 
           <div class="d-flex gap-2">
             <% if (sub.status === "completed") { %>
-              <form action="/tasks/<%= task.id %>/subtasks/<%= sub.id %>/undo" method="POST">
+              <form action="<%= basePath %>/tasks/<%= task.id %>/subtasks/<%= sub.id %>/undo" method="POST">
                 <button class="btn btn-outline-light btn-sm">Undo</button>
               </form>
             <% } else { %>
-              <form action="/tasks/<%= task.id %>/subtasks/<%= sub.id %>/complete" method="POST">
+              <form action="<%= basePath %>/tasks/<%= task.id %>/subtasks/<%= sub.id %>/complete" method="POST">
                 <button class="btn btn-success btn-sm">Done</button>
               </form>
             <% } %>
@@ -86,7 +86,7 @@
   
   <h5 class="mb-3">Add Step</h5>
 
-  <form method="POST" action="/tasks/subtasks" class="d-flex gap-2">
+  <form method="POST" action="<%= basePath %>/tasks/subtasks" class="d-flex gap-2">
     
     <input type="hidden" name="task_id" value="<%= task.id %>">
     

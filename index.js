@@ -6,7 +6,7 @@ const express = require("express");
 const path = require("path");
 require("dotenv").config();
 var session = require ('express-session')
-
+const basePath = process.env.APP_BASE_PATH || "";
 const errorHandler = require("./middleware/errorHandler");
 
 const app = express();
@@ -31,6 +31,8 @@ app.use(session({
 // expose session to views later
 app.use((req, res, next) => {
     res.locals.session = req.session;
+    res.locals.basePath = basePath;
+    res.basePath = basePath;
     next();
 });
 

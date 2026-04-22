@@ -27,7 +27,7 @@
                         
                         <% groupedTasks[date].forEach(task => { %>
                             <li class="list-group-item bg-transparent border-0 d-flex justify-content-between">
-                                <a href="/tasks/<%= task.id %>" class="text-decoration-none">
+                                <a href="<%= basePath %>/tasks/<%= task.id %>" class="text-decoration-none">
                                     <%= task.title %>
                                 </a>
                                 
