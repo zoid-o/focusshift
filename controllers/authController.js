@@ -104,7 +104,7 @@ module.exports = {
             const redirectTo = req.session.redirectTo || "/dashboard";
             delete req.session.redirectTo;
 
-            res.redirect(basePath + redirectTo);
+            res.redirect(res.basePath + redirectTo);
 
         } catch (err) {
             err.status = 500;
