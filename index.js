@@ -53,6 +53,8 @@ app.use("/tasks", require("./routes/tasks"));
 app.use("/focus", require("./routes/focus"));
 app.use("/distraction", require("./routes/distraction"));
 
+console.log("ENV BASE PATH:", basePath);
+
 // TEMP TEST ROUTE
 app.get("/health", (req, res) => {
     res.send("FocusShift server running ✅");
