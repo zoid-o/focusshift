@@ -49,9 +49,9 @@ app.use(basePath, express.static(path.join(__dirname, "public")));
 // ----------------
 app.use(basePath, require("./routes/main"));
 app.use(basePath, require("./routes/auth"));
-app.use(`${BASE}/tasks`, require("./routes/tasks"));
-app.use(`${BASE}/focus`, require("./routes/focus"));
-app.use(`${BASE}/distraction`, require("./routes/distraction"));
+app.use(`${basePath}/tasks`, require("./routes/tasks"));
+app.use(`${basePath}/focus`, require("./routes/focus"));
+app.use(`${basePath}/distraction`, require("./routes/distraction"));
 
 // TEMP TEST ROUTE
 app.get("/health", (req, res) => {
