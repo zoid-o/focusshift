@@ -22,7 +22,7 @@ router.get("/status", async (req, res, next) => {
 // ----------------------------------
 
 router.get("/", (req, res) => {
-  res.redirect("/dashboard")
+  res.redirect(`${res.basePath}/dashboard`);
 });
 
 // Landing page

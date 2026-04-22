@@ -7,7 +7,7 @@ module.exports = {
             const { content } = req.body;
 
             if (!content || content.trim() === "") {
-                return res.redirect("/tasks");
+                res.redirect(`${res.basePath}/tasks`);
             }
 
             await distractionModel.createLog(
@@ -16,7 +16,7 @@ module.exports = {
                 content.trim()
             );
 
-            res.redirect("/tasks");
+            res.redirect(`${res.basePath}/tasks`);
         } catch (err) {
             next(err);
         }

@@ -7,13 +7,13 @@ module.exports = {
     startFocus: async (req, res, next) => {
         try {
             if (req.session.focusStart) {
-                return res.redirect("/tasks");
+                return res.redirect(`${res.basePath}/tasks`);
             }
 
             const { task_id, mode } = req.body;
 
             if (!task_id && mode !== "quick") {
-                return res.redirect("/tasks");
+                return res.redirect(`${res.basePath}/tasks`);
             }
 
             if (task_id) {
@@ -39,7 +39,7 @@ module.exports = {
                 req.session.focusMode = "free";
             }
 
-            res.redirect("/tasks");
+            res.redirect(`${res.basePath}/tasks`);
         } catch (err) {
             next(err);
         }
@@ -48,18 +48,18 @@ module.exports = {
     // POST /focus/pause
     pauseFocus: (req, res) => {
         if (!req.session.focusStart || req.session.focusPaused) {
-            return res.redirect("/tasks");
+            return res.redirect(`${res.basePath}/tasks`);
         }
 
         req.session.focusPaused = true;
         req.session.pauseStart = Date.now();
 
-        res.redirect("/tasks")
+        res.redirect(`${res.basePath}/tasks`)
     },
 
     resumeFocus: (req, res) => {
         if (!req.session.focusPaused) {
-            return res.redirect("/tasks");
+            return res.redirect(`${res.basePath}/tasks`);
         }
 
         const pauseDuration = Date.now() - req.session.pauseStart;
@@ -68,7 +68,7 @@ module.exports = {
         req.session.focusPaused = false;
         req.session.pauseStart = null;
 
-        res.redirect("/tasks")
+        res.redirect(`${res.basePath}/tasks`)
     },
 
     // POST /focus/end
@@ -100,7 +100,7 @@ module.exports = {
             delete req.session.focusDuration;
             delete req.session.focusMode;
 
-            res.redirect("/tasks");
+            res.redirect(`${res.basePath}/tasks`);
 
         } catch (err) {
             next(err);

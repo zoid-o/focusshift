@@ -76,7 +76,7 @@
 
       <div 
         class="card p-3 h-100 task-card"
-        onclick="window.location='/tasks/<%= task.id %>'"
+        onclick="window.location='<%= basePath %>/tasks/<%= task.id %>'"
       >
         
         <h5 class="fw-semibold mb-2">
@@ -160,7 +160,7 @@
 
 </div>
 
-<script src="/js/timer.js"></script>
+<script src="<%= basePath %>/js/timer.js"></script>
 
 <% if (session.focusStart) { %>
 <script>

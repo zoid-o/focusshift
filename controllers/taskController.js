@@ -53,7 +53,7 @@ module.exports = {
             const { title, deadline, priority } = req.body;
 
             if (!title || title.trim() === "") {
-                return res.redirect("/tasks/new")
+                return res.redirect(`${res.basePath}/tasks/new")
             }
 
             const taskId = await taskModel.createTask(
@@ -121,7 +121,7 @@ module.exports = {
                 req.session.userId,
                 "completed"
             );
-            res.redirect("/tasks")
+            res.redirect(`${res.basePath}/tasks")
         } catch (err) {
             next(err);
         }
@@ -134,7 +134,7 @@ module.exports = {
                 req.params.id,
                 req.session.userId
             );
-            res.redirect("/tasks")
+            res.redirect(`${res.basePath}/tasks`)
         } catch (err) {
             next(err);
         }
@@ -148,7 +148,7 @@ module.exports = {
                 req.session.userId,
                 "pending"
             );
-            res.redirect("/tasks")
+            res.redirect(`${res.basePath}/tasks`)
         } catch (err) {
             next(err);
         }
