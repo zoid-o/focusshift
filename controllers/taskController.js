@@ -53,7 +53,7 @@ module.exports = {
             const { title, deadline, priority } = req.body;
 
             if (!title || title.trim() === "") {
-                return res.redirect(`${res.basePath}/tasks/new")
+                return res.redirect(`${res.basePath}/tasks/new`)
             }
 
             const taskId = await taskModel.createTask(
@@ -121,7 +121,7 @@ module.exports = {
                 req.session.userId,
                 "completed"
             );
-            res.redirect(`${res.basePath}/tasks")
+            res.redirect(`${res.basePath}/tasks`)
         } catch (err) {
             next(err);
         }
