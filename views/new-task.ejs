@@ -8,7 +8,7 @@
 
     <form method="POST" action="/tasks" class="d-flex flex-column gap-3">
       <input type="text" name="title" class="form-control" placeholder="Task title" required>
-      <input type="date" name="deadline" class="form-control">
+      <input type="date" name="deadline" class="form-control" min="<%= new Date().toISOString().split('T')[0] %>">
       
       <div>
         <label class="mb-1">Priority:</label>

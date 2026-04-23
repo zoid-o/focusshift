@@ -56,6 +56,12 @@ module.exports = {
                 return res.redirect(`${res.basePath}/tasks/new`)
             }
 
+            const today = new Date().toISOString().split("T")[0];
+
+            if (deadline && deadline < today) {
+                return res.redirect(`${res.basePath}/tasks/new`) 
+            }
+
             const taskId = await taskModel.createTask(
                 req.session.userId,
                 title,
