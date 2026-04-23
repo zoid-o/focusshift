@@ -5,20 +5,40 @@ const { check } = require('express-validator');
 
 // Register
 router.get("/register", authController.showRegister);
-
 router.post("/register", [
-    check("username").notEmpty(),
-    check("email").isEmail(),
-    check("password").isLength({ min: 8 })
+    check("username")
+        .notEmpty()
+        .withMessage("Username is required.")
+        .bail()
+        .isLength({ min: 6, max: 32})
+        .withMessage("Username must be between 6 and 32 characters.")
+        .bail
+        .not().matches(/\s/)
+        .withMessage("Username must not contain spaces."),
+    check("email")
+        .notEmpty()
+        .withMessage("Email is required.")
+        .bail()
+        .isEmail()
+        .withMessage("Please enter a valid email address.")
+        .normalizeEmail(),
+    check("password")
+        .notEmpty()
+        .withMessage("Password is required.")
+        .bail()
+        .isLength({ min: 8 })
+        .withMessage("Password must be a least 8 characters long."),
 ], authController.registerUser);
 
 // Login
-
 router.get("/login", authController.showLogin);
-
 router.post("/login", [
-    check("username").notEmpty(),
-    check("password").notEmpty()
+    check("username")
+        .notEmpty()
+        .withMessage("Username is required."),
+    check("password")
+        .notEmpty()
+        .withMessage("Password is required."),
 ], authController.loginUser);
 
 // Logout
