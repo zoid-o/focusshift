@@ -12,7 +12,7 @@ router.post("/register", [
         .bail()
         .isLength({ min: 6, max: 32})
         .withMessage("Username must be between 6 and 32 characters.")
-        .bail
+        .bail()
         .not().matches(/\s/)
         .withMessage("Username must not contain spaces."),
     check("email")
