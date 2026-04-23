@@ -4,6 +4,36 @@ body {
   color: #ede9fe;
 }
 
+:root {
+    color-scheme: dark;
+}
+
+input,
+select,
+textarea {
+    background-color: #1a0b2e !important;
+    color: #ffffff !important;
+    border: 1px solid #6d21a8;
+}
+
+input::placeholder {
+    color: #a78bfa;
+}
+
+input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px #1a0b2e inset !important;
+    -webkit-text-fill-color: #fff !important;
+}
+
+html {
+    background-color: #0f0620;
+}
+
+body {
+    background-color: #0f0620;
+}
+
+
 /* Navbar tweaks */
 .navbar {
   border-bottom: 1px solid #7c3aed;
