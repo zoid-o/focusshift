@@ -1,20 +1,28 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-  <div class="container-fluid">
+  <div class="container-fluid px-3">
 
-    <a class="navbar-brand" href="/dashboard">FocusShift</a>
+    <a class="navbar-brand fw-semibold" href="/dashboard">FocusShift</a>
 
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+    <button 
+        class="navbar-toggler border-0" 
+        type="button" 
+        data-bs-toggle="collapse" 
+        data-bs-target="#navbarNav"
+        aria-controls="navbarNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+    >
       <span class="navbar-toggler-icon"></span>
     </button>
 
-    <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav me-auto">
+    <div class="collapse navbar-collapse mt-3 mt-lg-0" id="navbarNav">
+        <ul class="navbar-nav me-auto gap-lg-2">
             <% if (session.userId) { %>
                 <li class="nav-item">
-                    <a class="nav-link" href="/tasks">Tasks</a>
+                    <a class="nav-link px-2" href="/tasks">Tasks</a>
                 </li>
 
-                <li class="nav-item">
+                <li class="nav-item px-2">
                     <a class="nav-link" href="/calendar">Calendar</a>
                 </li>
             
@@ -26,33 +34,33 @@
             <% if (!session.userId) { %>
 
             <li class="nav-item">
-                <a class="nav-link" href="/login">Login</a>
+                <a class="nav-link px-2" href="/login">Login</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="/register">Register</a>
+                <a class="nav-link px-2" href="/register">Register</a>
             </li>
 
             <% } else { %>
 
             <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" >
+                <a class="nav-link dropdown-toggle px-2" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" >
                 Hello, <%= session.username %>
                 </a>
 
-                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
-                <li>
-                    <a class="dropdown-item" href="/profile">Profile</a>
-                </li>
-                <li>
-                    <a class="dropdown-item" href="/profile/edit">Edit Profile</a>
-                </li>
-                <li>
-                    <a class="dropdown-item" href="/profile/password">Change Password</a>
-                </li>
-                <li><hr class="dropdown-divider"></li>
-                <li>
-                    <a class="dropdown-item text-danger" href="/logout">Logout</a>
-                </li>
+                <ul class="dropdown-menu dropdown-menu-end mt-2" aria-labelledby="userDropdown">
+                    <li>
+                        <a class="dropdown-item" href="/profile">Profile</a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item" href="/profile/edit">Edit Profile</a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item" href="/profile/password">Change Password</a>
+                    </li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                        <a class="dropdown-item text-danger" href="/logout">Logout</a>
+                    </li>
                 </ul>
             </li>
 

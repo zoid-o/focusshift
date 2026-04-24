@@ -1,17 +1,17 @@
 <%- include("partials/header") %>
 
-<div class="d-flex justify-content-center">
+<div class="d-flex justify-content-center align-items-center px-3" style="min-height: 70vh;">
 
-  <div class="card p-4" style="max-width: 500px; width: 100%;">
+  <div class="card p-4 p-md-5 w-100" style="max-width: 500px;">
     
-    <h3 class="fw-bold mb-3">Create Task</h3>
+    <h3 class="fw-bold mb-4 text-center">Create Task</h3>
 
     <form method="POST" action="/tasks" class="d-flex flex-column gap-3">
       <input type="text" name="title" class="form-control" placeholder="Task title" required>
       <input type="date" name="deadline" class="form-control" min="<%= new Date().toISOString().split('T')[0] %>">
       
       <div>
-        <label class="mb-1">Priority:</label>
+        <label class="mb-1 small text-muted">Priority:</label>
         <select name="priority" class="form-select">
           <option value="low">Low</option>
           <option value="medium" selected>Medium</option>
@@ -19,12 +19,12 @@
         </select>
       </div>
       
-      <button type="submit" class="btn btn-primary">
+      <button type="submit" class="btn btn-primary w-md-auto mt-2">
         Create
       </button>
     </form>
     
-    <a href="/tasks" class="btn btn-outline-light btn-sm mt-3">
+    <a href="/tasks" class="btn btn-outline-light btn-sm mt-4 w-md-auto">
       ← Back
     </a>
 

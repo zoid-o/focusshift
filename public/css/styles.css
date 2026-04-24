@@ -1,11 +1,25 @@
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    background-color: #0f0620;
+}
+
 body {
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  background: #0f0620;
-  color: #ede9fe;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background-color: #0f0620;
+    color: #ede9fe;
+}
+
+footer {
+    font-size: 14px;
 }
 
 :root {
-    color-scheme: dark;
+    color-scheme: dark only;
 }
 
 input,
@@ -14,6 +28,9 @@ textarea {
     background-color: #1a0b2e !important;
     color: #ffffff !important;
     border: 1px solid #6d21a8;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 16px !important;
 }
 
 input::placeholder {
@@ -25,45 +42,39 @@ input:-webkit-autofill {
     -webkit-text-fill-color: #fff !important;
 }
 
-html {
-    background-color: #0f0620;
-}
-
-body {
-    background-color: #0f0620;
-}
-
-
-/* Navbar tweaks */
 .navbar {
-  border-bottom: 1px solid #7c3aed;
+    border-bottom: 1px solid #7c3aed;
 }
 
-/* Cards */
+.navbar-nav .nav-link {
+    font-size: 15px;
+} 
+
 .card {
-  background: #1a0b2e;
-  border: 1px solid #7c3aed;
-  color: #ede9fe;
+    background: #1a0b2e;
+    border: 1px solid #7c3aed;
+    color: #ede9fe;
+    border-radius: 12px;
 }
 
 .card h4 {
-    color:#e9d5ff;
+    color: #e9d5ff;
 }
 
 .card strong {
-    color: #ffffff
+    color: #ffffff;
 }
 
 .card small {
-    color: #c4b4fd
+    color: #c4b4fd;
 }
 
 .card p {
-    color: #ddd6fe
+    color: #ddd6fe;
 }
 
 .card .fw-semibold {
-    color: #ffffff
+    color: #ffffff;
 }
 
 .text-muted {
@@ -76,24 +87,12 @@ body {
     box-shadow: 0 4px 12px rgba(0,0,0,0.3);
 }
 
-.task-card:hover {
-    transform: translateY(-6px) scale(1.02) !important;
-    box-shadow: 0 20px 45px rgba(124, 58, 237, 0.6) !important;
-    border: 1px solid #c084fc !important;
-    background: #22103a;
-}
-
-
-.task-card:active {
-    transform: scale(0.98);
-}
-
 .task-card h5 {
-    color:#ffffff;
+    color: #ffffff;
 }
 
 .task-card small {
-    color: #c4b5fd
+    color: #c4b5fd;
 }
 
 .task-card span {
@@ -101,54 +100,53 @@ body {
 }
 
 .task-card a {
-    color:#ffffff;
-}
-.task-card a:hover {
-    color:#c084fc;
+    color: #ffffff;
 }
 
-/* Buttons */
+.task-card a:hover {
+    color: #c084fc;
+}
+
+@media (hover: hover) {
+    .task-card:hover {
+        transform: translateY(-4px) scale(1.01);
+        box-shadow: 0 12px 30px rgba(124, 58, 237, 0.5);
+        border: 1px solid #c084fc;
+        background: #22103a;
+    }
+}
+
+.task-card:active {
+    transform: scale(0.98);
+}
+
+.btn {
+    padding: 10px 14px;
+    font-size: 15px;
+    border-radius: 8px;
+}
+
 .btn-primary {
-  background-color: #7c3aed;
-  border: none;
+    background-color: #7c3aed;
+    border: none;
 }
 
 .btn-primary:hover {
-  background-color: #6d28d9;
+    background-color: #6d28d9;
 }
 
-/* Progress bars */
 .progress {
-  background: #2e1065;
+    background: #2e1065;
+    height: 20px;
+    border-radius: 10px;
 }
 
 .progress-bar {
-  background: #c084fc;
+    background: #c084fc;
 }
 
 .list-group-item {
-  border-color: #7c3aed !important;
-}
-
-.badge.bg-secondary {
-  background-color: #4c1d95 !important;
-}
-
-@media (max-width: 768px) {
-    .card {
-        padding: 1rem !important;
-    }
-
-    h1 {
-        font-size: 1.8rem;
-    }
-
-    .display-5 {
-        font-size: 2rem;
-    }
-}
-
-.list-group-item {
+    border-color: #7c3aed !important;
     transition: all 0.2s ease;
 }
 
@@ -157,7 +155,43 @@ body {
     border-radius: 6px;
 }
 
+.badge.bg-secondary {
+    background-color: #4c1d95 !important;
+}
+
 .completed-task {
     text-decoration: line-through;
     color: #c4b5fd;
+}
+
+.container,
+.container-fluid {
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+@media (max-width: 768px) {
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .display-5 {
+        font-size: 2rem;
+    }
+
+    .card {
+        padding: 1rem !important;
+        width: 100%;
+    }
+
+    .btn {
+        width: 100%;
+        margin-bottom: 8px;
+    }
+
+    .row {
+        margin-left: 0;
+        margin-right: 0;
+    }
 }

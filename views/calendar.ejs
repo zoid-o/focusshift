@@ -1,21 +1,21 @@
 <%- include("partials/header") %>
 
-<h2 class="fw-bold mb-4">Calendar</h2>
+<h2 class="fw-bold mb-3 mb-md-4 text-center text-md-start">Calendar</h2>
 
 <% const dates = Object.keys(groupedTasks).sort(); %>
 
 <% if (dates.length === 0) { %>
-    <p class="text-muted">No upcoming deadlines</p>
+    <p class="text-muted text-center">No upcoming deadlines</p>
 <% } else { %>
     
-    <div class="row g-4">
+    <div class="row g-3 g-md-4">
 
         <% dates.forEach(date => { %>
-            <div class="col-md-6">
+            <div class="col-12 col-md-6 col-lg-4">
 
-                <div class="card p-3">
+                <div class="card p-3 h-100">
                     
-                    <h5 class="mb-3">
+                    <h5 class="mb-3 text-center text-md-start">
                         <%= new Date(date).toLocaleDateString("en-GB", {
                             day: "numeric",
                             month: "short",
@@ -26,23 +26,31 @@
                     <ul class="list-group list-group-flush">
                         
                         <% groupedTasks[date].forEach(task => { %>
-                            <li class="list-group-item bg-transparent border-0 d-flex justify-content-between">
-                                <a href="/tasks/<%= task.id %>" class="text-decoration-none">
-                                    <%= task.title %>
-                                </a>
-                                
-                                <div class="d-flex gap-2">
-                                    <span class="badge bg-secondary text-capitalize">
-                                        (<%= task.priority %>)
-                                    </span>
+                            <li class="list-group-item bg-transparent border-0 px-0">
 
-                                    <% if (task.status === "completed") { %>
-                                        <span class="badge bg-success">Completed</span>
-                                    <% } else if (task.status === "in_progress") { %>
-                                        <span class="badge bg-warning text-dark">In Progress</span>
-                                    <% } else { %>
-                                        <span class="badge bg-dark">Pending</span>
-                                    <% } %>
+                                
+                                <div class="d-flex flex-column flex-md-row justify-content-between gap-2">
+
+                                    <a href="/tasks/<%= task.id %>" class="text-decoration-none fw-semibold">
+                                        <%= task.title %>
+                                    </a>
+                                    
+                                    <div class="d-flex flex-wrap gap-2">
+
+                                        <span class="badge bg-secondary text-capitalize">
+                                            <%= task.priority %>
+                                        </span>
+
+                                        <% if (task.status === "completed") { %>
+                                            <span class="badge bg-success">Completed</span>
+                                        <% } else if (task.status === "in_progress") { %>
+                                            <span class="badge bg-warning text-dark">In Progress</span>
+                                        <% } else { %>
+                                            <span class="badge bg-dark">Pending</span>
+                                        <% } %>
+
+                                    </div>
+
                                 </div>
 
                             </li>

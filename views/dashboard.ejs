@@ -1,26 +1,28 @@
 <%- include("partials/header") %>
 
 <div class="text-center mb-4">
-    <h1 class="display-5 fw-bold">FocusShift</h1>
+    <h1 class="fw-bold mb-2">FocusShift</h1>
 
     <% if (guest) { %>
-        <p class="lead">A study support support tool for tasks, focus, and time awareness.</p>
-        <a href="/register" class="btn btn-primary btn-lg me-2">Get Started</a>
-        <a href="/login" class="btn btn-outline-light btn-lg">Login</a>
+        <p class="lead px-2">A study support support tool for tasks, focus, and time awareness.</p>
+        <div class="d-flex flex-column flex-md-row gap-2 justify-content-center mt-3">
+            <a href="/register" class="btn btn-primary btn-lg">Get Started</a>
+            <a href="/login" class="btn btn-outline-light btn-lg">Login</a>
+        </div>
     <% } else { %>
-        <p class="lead">Stay on top of deadlines, track progress, and start focused work sessions.</p>
+        <p class="lead px-2">Stay on top of deadlines, track progress, and start focused work sessions.</p>
 
-        <div class="d-flex flex-column flex-sm-row gap-2 justify-content-center mt-3">
-            <a href="/tasks" class="btn btn-outline-light btn-lg me-2">Tasks</a>
+        <div class="d-flex flex-column flex-md-row gap-2 justify-content-center mt-3">
+            <a href="/tasks" class="btn btn-outline-light btn-lg">Tasks</a>
             <a href="/calendar" class="btn btn-outline-light btn-lg">Calendar</a>
         </div>
     <% } %>  
 </div>
 
 <% if (!guest) { %>
-    <div class="row g-4">
-        <div class="col-md-6">
-            <div class="card h-100 shadow-sm p-3">
+    <div class="row g-3">
+        <div class="col-12 col-md-6">
+            <div class="card p-3 h-100">
                 <h4 class="mb-3">Upcoming Deadlines</h4>
                 
                 <% const upcomingTasks = tasks 
@@ -29,12 +31,12 @@
                     .slice(0,3); %>
 
                 <% if (upcomingTasks.length === 0) { %>
-                    <p class="mb-0">No upcoming deadlines.</p>
+                    <p class="text-muted mb-0">No upcoming deadlines.</p>
                 <% } else { %>
                     <ul class="list-group list-group-flush">
                         <% upcomingTasks.forEach(task => { %>
                             <li class="list-group-item bg-transparent px-0 border-0">
-                                <div class="fw-semibold mb-0"><%= task.title %></div>
+                                <div class="fw-semibold"><%= task.title %></div>
                                     <small class="text-muted">
                                     <i class="bi bi-calender-event me-1"></i> 
                                     <%= new Date(task.deadline).toLocaleDateString("en-GB") %>
@@ -46,8 +48,8 @@
             </div>
         </div>
 
-        <div class="col-md-6">
-            <div class="card h-100 shadow-sm p-3">
+        <div class="col-12 col-md-6">
+            <div class="card h-100 p-3">
                 <h4 class="mb-3">Active Tasks</h4>
 
                 <% const activeTasks = tasks
@@ -55,13 +57,13 @@
                     .slice(0, 5); %>
                 
                 <% if (activeTasks.length === 0) { %>
-                    <p class="mb-0">No active tasks.</p>
+                    <p class="text-muted mb-0">No active tasks.</p>
                 <% } else { %>
                     <ul class="list-group list-group-flush">
                         <% activeTasks.forEach(task => { %>
                             <li class="list-group-item bg-transparent px-0 border-0">
-                                <div class="fw-semibold mb-1 text-white"><%= task.title %></div>
-                                <span class="badge bg-secondary text-capitalize">
+                                <div class="fw-semibold"><%= task.title %></div>
+                                <span class="badge bg-secondary mt-1">
                                     <%= task.priority %>
                                 </span>
                             </li>
@@ -72,8 +74,8 @@
         </div>
 
 
-        <div class="col-md-6">
-            <div class="card h-100 shadow-sm p-3">
+        <div class="col-12 col-md-6">
+            <div class="card h-100 p-3">
                 <h4 class="mb-3">Progress</h4>
 
                 <p class="mb-1">Total Session: <strong><%= totalSessions = sessions.length %></strong></p>
@@ -81,37 +83,23 @@
                 <p class="mb-1">Total Tasks: <strong><%= totalTasks %></strong></p>
                 <p class="mb-3">Completed Tasks: <strong><%= completeTask %></strong></p>
                 
-                <div class="progress mb-2" style="height: 28px;">
-                    <div 
-                        class="progress-bar fw-semibold"
-                        role="progressbar"
-                        style="width: <%= progressPercent %>%;"
-                        aria-valuenow="<%= progressPercent %>"
-                        aria-valuemin="0"
-                        aria-valuemax="100"
-                    >
+                <div class="progress">
+                    <div class="progress-bar" style="width: <%= progressPercent %>%;">
                         <%= progressPercent %>%
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="col-md-6">
-            <div class="card h-100 shadow-sm p-3">
+        <div class="col-12 col-md-6">
+            <div class="card h-100 p-3">
                 <h4 class="mb-3">This Week</h4>
 
                 <p class="mb-1">Tasks this week: <strong><%= weeklyTotal %></strong></p>
                 <p class="mb-3">Completed Tasks: <strong><%= completeTask %></strong></p>
                 
-                <div class="progress mb-2" style="height: 28px;">
-                    <div 
-                        class="progress-bar fw-semibold"
-                        role="progressbar"
-                        style="width: <%= weeklyPercent %>%;"
-                        aria-valuenow="<%= weeklyPercent %>"
-                        aria-valuemin="0"
-                        aria-valuemax="100"
-                    >
+                <div class="progress">
+                    <div class="progress-bar fw-semibold" style="width: <%= weeklyPercent %>%;">
                         <%= weeklyPercent %>%
                     </div>
                 </div>
@@ -119,13 +107,13 @@
         </div>
 
         <div class="col-12">
-            <div class="card shadow-sm p-4 text-center">
-                <h4 class="mb-3">Quick Focus</h4>
-                <p class="mb-1">Start a focus session right away without opening a task first.</p>
+            <div class="card p-3 text-center">
+                <h4 class="mb-2">Quick Focus</h4>
+                <p class="text-muted small mb-3">Start a focus session right away without opening a task first.</p>
                 
                 <form action="/focus/start" method="POST">
                     <input type="hidden" name="mode" value="quick">
-                    <button type="submit" class="btn btn-primary btn-lg">
+                    <button type="submit" class="btn btn-primary btn-ld w-md-auto">
                         Start Focus
                     </button>
                 </form>
