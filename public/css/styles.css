@@ -205,6 +205,19 @@ input[type="date"] {
     position: relative;
 }
 
+.dropdown-menu {
+    background-color: #1c0d36;
+    border: 1px solid #7c3aed;
+}
+
+.dropdown-item {
+    color: #ede9fe;
+}
+
+.dropdown-item:hover {
+    background-color: rgba(124, 58, 237, 0.2);
+}
+
 @media (max-width: 768px) {
 
     h1 {
