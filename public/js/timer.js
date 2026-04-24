@@ -53,5 +53,5 @@ function startTimer(startTime, durationMinutes, totalPausedTime = 0, isPaused = 
     }
 
     updateTimer();
-    setInterval(updateTimer, 1000);
+    timerInterval = setInterval(updateTimer, 1000);
 }

@@ -49,6 +49,7 @@ app.use(express.static(path.join(__dirname, "public")));
 // ----------------
 app.use("/", require("./routes/main"));
 app.use("/", require("./routes/auth"));
+app.use("/", require("./routes/profile"));
 app.use("/tasks", require("./routes/tasks"));
 app.use("/focus", require("./routes/focus"));
 app.use("/distraction", require("./routes/distraction"));

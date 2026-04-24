@@ -3,6 +3,7 @@ const router = express.Router();
 const taskController = require("../controllers/taskController");
 const requireAuth = require("../middleware/auth");
 const { body } = require("express-validator");
+const { param } = require("express-validator");
 
 router.get("/", requireAuth, taskController.showTasks);
 
@@ -23,8 +24,10 @@ router.post("/", requireAuth,[
         .withMessage("Invalid date/time")
         .bail()
         .custom(value => {
-            const today = new Date().toISOString().split("T")[0];
-            if (value < today) {
+            const inputDate = new Date(value)
+            const now = new Date();
+
+            if (inputDate < now) {
                 throw new Error("Deadline cannot be in the past");
             }
             return true;
@@ -40,7 +43,7 @@ router.post("/", requireAuth,[
 ], taskController.createTask);
 
 router.get("/:id", requireAuth, [
-    body("id").isInt().withMessage("Invalid task ID")
+    param("id").isInt().withMessage("Invalid task ID")
 ],taskController.showTaskDetail);
 
 router.post("/subtasks", requireAuth, [

@@ -56,5 +56,19 @@ module.exports = {
             err.message = "DB: Failed to create user due to " + err.message;
             throw err;
         }
+    },
+
+    updateUserProfile: async (user) => {
+        try {
+            const { id, username, email } = user;
+
+            await db.query(
+                "UPDATE users SET username = ?, email = ? WHERE id =?",
+                [username, email, id]
+            );
+        } catch (err) {
+            err.message = "DB: Failed to update profile due to " + err.message;
+            throw err;
+        }
     }
 };

@@ -1,0 +1,36 @@
+<%- include("partials/header") %>
+
+<div class="d-flex justify-content-center align-items-center px-3" style="min-height: 70vh;">
+  <div class="card p-4 p-md-5 w-100" style="max-width: 500px;">
+
+    <h3 class="fw-bold mb-4 text-center">Edit Profile</h3>
+
+    <% if (errors && errors.length > 0) { %>
+      <div class="alert alert-danger py-2 small mb-3">
+        <ul class="mb-0 ps-3">
+          <% errors.forEach(err => { %>
+            <li><%= err.msg %></li>
+          <% }) %>
+        </ul>
+      </div>
+    <% } %>
+
+    <form action="/profile/edit" method="POST" class="d-flex flex-column gap-3">
+      <div>
+        <label class="mb-1 small text-muted">Username</label>
+        <input type="text" name="username" class="form-control" value="<%= user.username || '' %>" required>
+      </div>
+
+      <div>
+        <label class="mb-1 small text-muted">Email</label>
+        <input type="email" name="email" class="form-control" value="<%= user.email || '' %>" required>
+      </div>
+
+      <button class="btn btn-primary mt-2">Save Changes</button>
+    </form>
+
+    <a href="/profile" class="btn btn-outline-light btn-sm mt-4">← Back</a>
+  </div>
+</div>
+
+<%- include("partials/footer") %>
