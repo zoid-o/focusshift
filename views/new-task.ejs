@@ -7,9 +7,13 @@
     <h3 class="fw-bold mb-4 text-center">Create Task</h3>
 
     <form method="POST" action="/tasks" class="d-flex flex-column gap-3">
-      <input type="text" name="title" class="form-control" placeholder="Task title" required>
       <div>
-        <label class="mb-1 small text-muted">Deadline</label>
+        <label class="mb-1 small text-muted">Task Title:</label>
+        <input type="text" name="title" class="form-control" placeholder="Enter the tasks title here" required>
+      </div>
+      
+      <div>
+        <label class="mb-1 small text-muted">Deadline optional:</label>
         <input type="date" name="deadline" class="form-control"  min="<%= new Date().toISOString().split('T')[0] %>">
       </div>
 
