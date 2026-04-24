@@ -201,7 +201,8 @@ h1, h2, h3, h4 {
 }
 
 input[type="date"] {
-    color-scheme: dark;
+    color: #ffffff !important;
+    position: relative;
 }
 
 @media (max-width: 768px) {
