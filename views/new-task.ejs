@@ -9,7 +9,7 @@
     <form method="POST" action="/tasks" class="d-flex flex-column gap-3">
       <input type="text" name="title" class="form-control" placeholder="Task title" required>
       <div>
-        <label class="mb-1 small text-muted"></label>
+        <label class="mb-1 small text-muted">Deadline</label>
         <input type="date" name="deadline" class="form-control"  min="<%= new Date().toISOString().split('T')[0] %>">
       </div>
 
