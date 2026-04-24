@@ -18,7 +18,7 @@ CREATE TABLE tasks (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
     title VARCHAR(255) NOT NULL,
-    deadline DATE,
+    deadline DATETIME,
     priority ENUM('low','medium','high') DEFAULT 'medium',
     status ENUM('pending','in_progress','completed') DEFAULT 'pending',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,

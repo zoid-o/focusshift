@@ -6,15 +6,25 @@
     
     <h3 class="fw-bold mb-4 text-center">Create Task</h3>
 
+    <% if (errors && errors.length > 0) { %>
+      <div class="alert alert-danger py-2 small mb-3">
+        <ul class="mb-0 ps-3">
+          <% errors.forEach(err => { %>
+            <li><%= err.msg %></li>
+          <% }) %>
+        </ul>
+      </div>
+    <% } %>
+
     <form method="POST" action="/tasks" class="d-flex flex-column gap-3">
       <div>
         <label class="mb-1 small text-muted">Task Title:</label>
         <input type="text" name="title" class="form-control" placeholder="Enter the tasks title here" required>
       </div>
-      
+
       <div>
         <label class="mb-1 small text-muted">Deadline optional:</label>
-        <input type="date" name="deadline" class="form-control"  min="<%= new Date().toISOString().split('T')[0] %>">
+        <input type="datetime-local" name="deadline" class="form-control"  min="<%= new Date().toISOString().split('T')[0] %>">
       </div>
 
       <div>

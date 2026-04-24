@@ -1,6 +1,8 @@
 const express = require("express");
 const router = express.Router();
 const db = require("../models/db");
+const taskModel = require("../models/taskModel");
+const focusModel = require("../models/focusModel");
 const requireAuth = require("../middleware/auth");
 
 // ----------------------------------
@@ -9,7 +11,7 @@ const requireAuth = require("../middleware/auth");
 router.get("/status", async (req, res, next) => {
   try {
     const [rows] = await db.query("SELECT 1 + 1 AS result");
-    res.send("DB connected! Result: " + rows[0].result);
+    res.json({ status: "ok", db: rows[0].result });
   } catch (err) {
     err.status = 500;
     err.publicMessage = "Database connection failed.";
@@ -28,7 +30,6 @@ router.get("/", (req, res) => {
 // Landing page
 router.get("/dashboard", async (req, res, next) => {
   try {
-
     if (!req.session.userId) {
       return res.render("dashboard", { 
         tasks: [], 
@@ -42,9 +43,6 @@ router.get("/dashboard", async (req, res, next) => {
         weeklyPercent: 0
       });
     }
-
-    const taskModel = require("../models/taskModel");
-    const focusModel = require("../models/focusModel")
 
     const userId = req.session.userId;
 
@@ -85,39 +83,27 @@ router.get("/dashboard", async (req, res, next) => {
 
 router.get("/calendar", requireAuth, async (req, res, next) => {
   try {
-    if (!req.session.userId) {
-      return res.redirect("/login")
-    }
-  
+    const userId = req.session.userId;
 
-  const taskModel = require("../models/taskModel");
-  const userId = req.session.userId;
+    const calendarTasks = await taskModel.getCalendarTasks(userId);
 
-  const calendarTasks = await taskModel.getCalendarTasks(userId);
+    const groupedTasks = {};
 
-  const groupedTasks = {};
+    calendarTasks.forEach(task => {
+      const dateKey = task.deadline.toISOString().split("T")[0];
 
-  calendarTasks.forEach(task => {
-    const dateKey = new Date(task.deadline).toISOString().split("T")[0];
+      if (!groupedTasks[dateKey]) {
+        groupedTasks[dateKey] = [];
+      }
 
-    if (!groupedTasks[dateKey]) {
-      groupedTasks[dateKey] = [];
-    }
+      groupedTasks[dateKey].push(task);
+    });
 
-    groupedTasks[dateKey].push(task);
-  });
-
-  res.render("calendar", { groupedTasks });
+    res.render("calendar", { groupedTasks });
 
   } catch (err) {
     next(err);
   }
 });
-
-// About page
-router.get("/about", (req, res) => {
-  res.render("about");
-});
-
 
 module.exports = router;

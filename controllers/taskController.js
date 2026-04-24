@@ -1,11 +1,17 @@
 const taskModel = require("../models/taskModel")
 const distractionModel = require("../models/distractionModel")
+const { validationResult } = require("express-validator");
 
 module.exports = {
 
     // Get /tasks
     showTasks: async (req, res, next) => {
         try {
+            if (!req.session.userId) {
+                req.session.errorMessage = "Please login first.";
+                return res.redirect(`${res.basePath}/login`);
+            }
+
             const tasks = await taskModel.getTasksByUser(req.session.userId);
             
             for (let task of tasks) {
@@ -44,22 +50,35 @@ module.exports = {
 
     // GET /tasks/new
     showNewTask: (req, res) => {
-        res.render("new-task");
+        res.render("new-task", { errors: [] });
     },
 
     // POST /tasks
     createTask: async (req, res, next) => {
+        const errors = validationResult(req);
+        
+        if (!errors.isEmpty()) {
+            return res.render("new-task", {
+                errors: errors.array()
+            });
+        }
+        
         try {
             const { title, deadline, priority } = req.body;
 
             if (!title || title.trim() === "") {
-                return res.redirect(`${res.basePath}/tasks/new`)
+                return res.render("new-task", {
+                    errors: [{ msg: "Task title is required." }],
+                    
+                });
             }
 
             const today = new Date().toISOString().split("T")[0];
 
             if (deadline && deadline < today) {
-                return res.redirect(`${res.basePath}/tasks/new`) 
+                return res.render("new-task", {
+                    errors: [{ msg: "Deadline cannot be in the past." }]
+                });
             }
 
             const taskId = await taskModel.createTask(
@@ -69,8 +88,12 @@ module.exports = {
                 priority
             );
 
+            req.session.successMessage = "Task created successfully.";
+
             res.redirect(`${res.basePath}/tasks/${taskId}`)
         } catch (err) {
+            err.status = 500
+            err.publicMessage = "Failed to create task."
             next(err);
         }
     },
@@ -84,7 +107,10 @@ module.exports = {
             );
 
             if (!task) {
-                return res.status(404).send("Task not found");
+                const err = new Error("Task not found");
+                err.status = 404;
+                err.publicMessage = "Task not found.";
+                return next(err);
             }
 
             const subtasks = await taskModel.getSubtasks(
@@ -92,7 +118,7 @@ module.exports = {
                 req.session.userId
             );
 
-            res.render("task-detail", { task, subtasks });
+            res.render("task-detail", { task, subtasks,  errors: [] });
         } catch (err) {
             next(err);
         }
@@ -100,22 +126,46 @@ module.exports = {
 
     // POST /subtasks
     createSubtask: async (req, res, next) => {
+        const errors = validationResult(req);
+        const { task_id, description } = req.body;
+
         try {
-            const { task_id, description } = req.body;
 
             if (!description || description.trim() === "") {
-                return res.redirect(`${res.basePath}/tasks/${task_id}`);
+                const task = await taskModel.getTaskById(task_id, req.session.userId);
+                const subtasks = await taskModel.getSubtasks(task_id, req.session.userId);
+
+                return res.render("task-detail", { 
+                    task, 
+                    subtasks, 
+                    errors: [{ msg: "Subtask cannot be empty." }]
+                });
+            }
+            
+            if (!errors.isEmpty()) {
+                const task = await taskModel.getTaskById(task_id, req.session.userId);
+                const subtasks = await taskModel.getSubtasks(task_id, req.session.userId);
+
+                return res.render("task-detail", { 
+                    task, 
+                    subtasks, 
+                    errors: errors.array()
+                });
             }
 
             await taskModel.createSubtask(
                 task_id,
                 req.session.userId, 
-                description
+                description.trim()
             );
+
+            req.session.successMessage = "Subtask added."
 
             res.redirect(`${res.basePath}/tasks/${task_id}`);
         } catch (err) {
-        next(err);
+            err.status = 500;
+            err.publicMessage = "Failed to create subtask.";
+            next(err);
         }
     },
 
@@ -127,6 +177,9 @@ module.exports = {
                 req.session.userId,
                 "completed"
             );
+
+            req.session.successMessage = "Task completed."
+
             res.redirect(`${res.basePath}/tasks`)
         } catch (err) {
             next(err);
@@ -140,6 +193,9 @@ module.exports = {
                 req.params.id,
                 req.session.userId
             );
+
+            req.session.successMessage = "Task deleted."
+
             res.redirect(`${res.basePath}/tasks`)
         } catch (err) {
             next(err);
@@ -154,6 +210,9 @@ module.exports = {
                 req.session.userId,
                 "pending"
             );
+
+            req.session.successMessage = "Task marked as pending."
+
             res.redirect(`${res.basePath}/tasks`)
         } catch (err) {
             next(err);
@@ -163,7 +222,6 @@ module.exports = {
     // POST /tasks/:taskId/subtask/:subtaskId/complete
     completeSubtask: async (req, res, next) => {
         try {
-
             const { taskId, subtaskId } = req.params
 
             await taskModel.updateSubtaskStatus(
@@ -178,6 +236,8 @@ module.exports = {
                 req.session.userId
             );
 
+            req.session.successMessage = "Subtask completed."
+
             res.redirect(`${res.basePath}/tasks/${taskId}`)
         } catch (err) {
             next(err);
@@ -187,7 +247,6 @@ module.exports = {
     // POST /tasks/:taskId/subtask/:subtaskId/undo
     undoSubtask: async (req, res, next) => {
         try {
-
             const { taskId, subtaskId } = req.params
 
             await taskModel.updateSubtaskStatus(
@@ -201,6 +260,8 @@ module.exports = {
                 taskId,
                 req.session.userId
             );
+
+            req.session.successMessage = "Subtask marked as pending.";
 
             res.redirect(`${res.basePath}/tasks/${taskId}`)
         } catch (err) {

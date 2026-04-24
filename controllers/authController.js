@@ -6,7 +6,10 @@ module.exports = {
 
     // Show register page
     showRegister: (req, res) => {
-        res.render("register", { errors: [] });
+        res.render("register", { 
+            errors: [],
+            old: {}  
+        });
     },
 
     // Handle registration
@@ -29,7 +32,8 @@ module.exports = {
             const existing = await userModel.findDuplicate(username, email);
             if (existing.length > 0) {
                 return res.render("register", {
-                errors: [{ msg: "Username or email already exists." }]
+                    errors: [{ msg: "Username or email already exists." }],
+                    old: req.body
                 });
             }
 
@@ -46,6 +50,10 @@ module.exports = {
             // Get the newly created user
             const user = await userModel.findByUsername(username);
 
+            if (!user) {
+                throw new Error("User creation failed");
+            }
+
             // Auto login (set session)
             req.session.userId = user.id;
             req.session.username = user.username;
@@ -61,7 +69,10 @@ module.exports = {
 
     // Shows login page
     showLogin: (req, res) => {
-        res.render("login", { errors: [] });
+        res.render("login", { 
+            errors: [],
+            old: {} 
+        });
     },
 
     // Handle user login
@@ -71,7 +82,10 @@ module.exports = {
 
         // Return validation errors
         if (!errors.isEmpty()) {
-            return res.render("login", { errors: errors.array() });
+            return res.render("login", { 
+                errors: errors.array(),
+                old: req.body 
+            });
         }
 
         const username = req.body.username.trim();
@@ -83,7 +97,8 @@ module.exports = {
 
             if (!user) {
                 return res.render("login", {
-                    errors: [{ msg: "User not found or incorrect username." }]
+                    errors: [{ msg: "Invalid username or password" }],
+                    old: { username }
                 });
             }
 
@@ -92,7 +107,8 @@ module.exports = {
 
             if (!match) {
                 return res.render("login", {
-                    errors: [{ msg: "Incorrect password." }]
+                    errors: [{ msg: "Invalid username or password" }],
+                    old: { username }
                 });
             }
 
@@ -121,6 +137,8 @@ module.exports = {
                 err.publicMessage = "Logout failed.";
                 return next(err);
             }
+
+            res.clearCookie("connect.sid");
             res.redirect(`${res.basePath}/dashboard`);
         })
     }

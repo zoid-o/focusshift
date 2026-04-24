@@ -16,10 +16,12 @@
                 <div class="card p-3 h-100">
                     
                     <h5 class="mb-3 text-center text-md-start">
-                        <%= new Date(date).toLocaleDateString("en-GB", {
+                        <%= new Date(task.deadline).toLocaleString("en-GB", {
                             day: "numeric",
                             month: "short",
-                            year: "numeric"
+                            year: "numeric",
+                            hour: "2-digit",
+                            minute: "2-digit"
                         }) %>
                     </h5>
                     

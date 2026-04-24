@@ -1,6 +1,18 @@
+let timerInterval;
+
 function startTimer(startTime, durationMinutes, totalPausedTime = 0, isPaused = false, pauseStart = null) {
+    
+    if (timerInterval) {
+        clearInterval(timerInterval);
+    }
+
+    let ended = false;
+    
     function updateTimer() {
         
+        const timerEl = document.getElementById("timer");
+        if (!timerEl) return;
+
         let now = Date.now();
         
         if (isPaused && pauseStart) {
@@ -9,12 +21,13 @@ function startTimer(startTime, durationMinutes, totalPausedTime = 0, isPaused = 
 
         let diff;
 
-        if (durationMinutes) {
+        if (durationMinutes !== null && durationMinutes !== undefined) {
             const elapsed = now - startTime - totalPausedTime
             diff = (durationMinutes * 60000) - elapsed;
 
-            if (diff <= 0) {
-                document.getElementById("timer").textContent = "00:00:00";
+            if (diff <= 0 && !ended) {
+                ended = true;
+                timerEl.textContent = "00:00:00"
 
                 const endForm = document.querySelector(`form[action$="/focus/end"]`);
                 if (endForm) {

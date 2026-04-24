@@ -31,20 +31,30 @@ module.exports = {
 
     // Create a new user
     createUser: async (user) => {
-        const { username, email, password_hash } = user;
+        try {
+            const { username, email, password_hash } = user;
 
-        await db.query(
-            `INSERT INTO users (username, email, password_hash)
-             VALUES (?, ?, ?)`,
-            [username, email, password_hash]
-        );
+            await db.query(
+                `INSERT INTO users (username, email, password_hash)
+                VALUES (?, ?, ?)`,
+                [username, email, password_hash]
+            );
+        } catch (err) {
+            err.message = "DB: Failed to create user due to " + err.message;
+            throw err;
+        }
     },
 
     // Updates a user's password hash
     updatePassword: async (userId, password_hash) => {
-        await db.query(
-            "UPDATE users SET password_hash = ? WHERE id = ?",
-            [password_hash, userId]
-        );
+        try {
+            await db.query(
+                "UPDATE users SET password_hash = ? WHERE id = ?",
+                [password_hash, userId]
+            );
+        } catch (err) {
+            err.message = "DB: Failed to create user due to " + err.message;
+            throw err;
+        }
     }
 };

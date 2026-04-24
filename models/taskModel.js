@@ -4,11 +4,16 @@ module.exports = {
 
     // Create a task
     createTask: async (userId, title, deadline, priority) => {
-        const [result] = await db.query(
-            "INSERT INTO tasks (user_id, title, deadline, priority) VALUES (?, ?, ?, ?)",
-            [userId, title, deadline || null, priority || 'medium']
-        );
-        return result.insertId;
+        try {
+            const [result] = await db.query(
+                "INSERT INTO tasks (user_id, title, deadline, priority) VALUES (?, ?, ?, ?)",
+                [userId, title, deadline || null, priority || 'medium']
+            );
+            return result.insertId;
+        } catch (err) {
+            err.message = "DB: Failed to create task due to " + err.message;
+            throw err;
+        }
     },
 
     // Get all tasks for a user
@@ -31,15 +36,20 @@ module.exports = {
 
     // Create a subtask
     createSubtask: async (taskId, userId, description) => {
-        await db.query(
-            `
-            INSERT INTO subtasks (task_id, description)
-            SELECT ?, ?
-            FROM tasks
-            WHERE id = ? AND user_id = ?
-            `,
-            [taskId, description, taskId, userId]
-        );
+        try {
+            await db.query(
+                `
+                INSERT INTO subtasks (task_id, description)
+                SELECT ?, ?
+                FROM tasks
+                WHERE id = ? AND user_id = ?
+                `,
+                [taskId, description, taskId, userId]
+            );
+        } catch (err) {
+            err.message = "DB: Failed to create subtask due to " + err.message;
+            throw err;
+        }
     },
 
     // Get all subtasks
@@ -57,17 +67,27 @@ module.exports = {
     },
 
     updateTaskStatus: async (taskId, userId, status) => {
-        await db.query(
-            "UPDATE tasks SET status = ? WHERE id =? AND user_id = ?",
-            [status, taskId, userId]
-        );
+        try {
+            await db.query(
+                "UPDATE tasks SET status = ? WHERE id =? AND user_id = ?",
+                [status, taskId, userId]
+            );
+        } catch (err) {
+            err.message = "DB: Failed to update task due to " + err.message;
+            throw err;
+        }    
     },
 
     deleteTask: async (taskId, userId) => {
-        await db.query(
-            "DELETE FROM tasks WHERE id =? AND user_id = ?",
-            [taskId, userId]
-        );
+        try {
+            await db.query(
+                "DELETE FROM tasks WHERE id =? AND user_id = ?",
+                [taskId, userId]
+            );
+        } catch (err) {
+            err.message = "DB: Failed to delete task due to " + err.message;
+            throw err;
+        }
     },
 
     // Get task progress
@@ -119,15 +139,20 @@ module.exports = {
     },
 
     updateSubtaskStatus: async (subtaskId, taskId, userId, status) => {
-        await db.query(
-            `
-            UPDATE subtasks s
-            JOIN tasks t ON s.task_id = t.id
-            SET s.status = ?
-            WHERE s.id = ? AND s.task_id = ? AND t.user_id =?
-            `,
-            [status, subtaskId, taskId, userId]
-        );
+        try {
+            await db.query(
+                `
+                UPDATE subtasks s
+                JOIN tasks t ON s.task_id = t.id
+                SET s.status = ?
+                WHERE s.id = ? AND s.task_id = ? AND t.user_id =?
+                `,
+                [status, subtaskId, taskId, userId]
+            );
+        } catch (err) {
+            err.message = "DB: Failed to update subtask status due to " + err.message;
+            throw err;
+        }
     },
 
     recalculateTaskStatusFromSubtasks: async (taskId, userId) => {
@@ -153,11 +178,15 @@ module.exports = {
         } else if (completed > 0) {
             newStatus = "in_progress";
         }
-
-        await db.query(
-            "UPDATE tasks SET status = ? WHERE id = ? AND user_id = ?",
-            [newStatus, taskId, userId]
-        );
+        try { 
+            await db.query(
+                "UPDATE tasks SET status = ? WHERE id = ? AND user_id = ?",
+                [newStatus, taskId, userId]
+            );
+        } catch (err) {
+            err.message = "DB: Failed to recalulate task status due to " + err.message;
+            throw err;
+        }
 
         return { total, completed, newStatus}
     },

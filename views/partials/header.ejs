@@ -13,3 +13,17 @@
 <%- include("navbar") %>
 
 <div class="container px-3 px-md-4 mt-3 mt-md-4">
+
+  <% if (session.errorMessage) { %>
+    <div class="alert alert-danger text-center mb-3">
+      <%= session.errorMessage %>
+    </div>
+    <% delete session.errorMessage %>
+  <% } %>
+
+  <% if (session.successMessage) { %>
+    <div class="alert alert-success text-center mb-3">
+      <%= session.successMessage %>
+    </div>
+    <% delete session.successMessage %>
+  <% } %>

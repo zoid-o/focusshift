@@ -6,13 +6,26 @@ module.exports = {
     // POST /focus/start
     startFocus: async (req, res, next) => {
         try {
+
+            if (!req.session.userId) {
+                req.session.errorMessage = "You must be logged in.";
+                return res.redirect(`${res.basePath}/login`);
+            }
+
             if (req.session.focusStart) {
+                req.session.errorMessage = "A focus session is already running.";
                 return res.redirect(`${res.basePath}/tasks`);
             }
 
             const { task_id, mode } = req.body;
 
+            if (!["focus", "pomodoro", "quick"].includes(mode)) {
+                req.session.errorMessage = "Invalid focus mode.";
+                return res.redirect(`${res.basePath}/tasks`);
+            }
+
             if (!task_id && mode !== "quick") {
+                req.session.errorMessage = "No task selected.";
                 return res.redirect(`${res.basePath}/tasks`);
             }
 
@@ -39,8 +52,12 @@ module.exports = {
                 req.session.focusMode = "free";
             }
 
+            req.session.successMessage = "Focus session started.";
+
             res.redirect(`${res.basePath}/tasks`);
         } catch (err) {
+            err.status = 500;
+            err.publicMessage = "Failed to start focus session.";
             next(err);
         }
     },
@@ -48,17 +65,21 @@ module.exports = {
     // POST /focus/pause
     pauseFocus: (req, res) => {
         if (!req.session.focusStart || req.session.focusPaused) {
+            req.session.errorMessage = "No active focus session to pause.";
             return res.redirect(`${res.basePath}/tasks`);
         }
 
         req.session.focusPaused = true;
         req.session.pauseStart = Date.now();
 
+        req.session.successMessage = "Focus pasued.";
+
         res.redirect(`${res.basePath}/tasks`)
     },
 
     resumeFocus: (req, res) => {
         if (!req.session.focusPaused) {
+            req.session.errorMessage = "No paused session to resume.";
             return res.redirect(`${res.basePath}/tasks`);
         }
 
@@ -67,6 +88,8 @@ module.exports = {
         req.session.totalPausedTime += pauseDuration;
         req.session.focusPaused = false;
         req.session.pauseStart = null;
+
+        req.session.successMessage = "Focus resumed.";
 
         res.redirect(`${res.basePath}/tasks`)
     },
@@ -77,6 +100,7 @@ module.exports = {
             const start = req.session.focusStart;
 
             if (!start) {
+                req.session.errorMessage = "No focus session running.";
                 return res.send("No focus session started");
             }
                
@@ -100,9 +124,13 @@ module.exports = {
             delete req.session.focusDuration;
             delete req.session.focusMode;
 
+            req.session.successMessage = "Focus session completed.";
+
             res.redirect(`${res.basePath}/tasks`);
 
         } catch (err) {
+            err.status = 500;
+            err.publicMessage = "Failed to save focus session.";
             next(err);
         }
 
