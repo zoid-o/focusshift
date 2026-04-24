@@ -218,6 +218,12 @@ input[type="date"] {
     background-color: rgba(124, 58, 237, 0.2);
 }
 
+.custom-dropdown {
+    min-width: 220px;
+    background-color: #1c0d36;
+    border: 1px solid #7c3aed;
+}
+
 @media (max-width: 768px) {
 
     h1 {
@@ -241,5 +247,20 @@ input[type="date"] {
     .row {
         margin-left: 0;
         margin-right: 0;
+    }
+
+    .navbar-collapse {
+        padding-bottom: 10px;
+    }
+
+    .custom-dropdown {
+        width: 100%;
+        margin-top: 10px;
+        border-radius: 10px;
+    }
+
+    .dropdown-menu {
+        position: static !important;
+        float: none;
     }
 }
