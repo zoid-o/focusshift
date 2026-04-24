@@ -13,7 +13,7 @@
     </button>
 
     <div class="collapse navbar-collapse mt-3 mt-lg-0" id="navbarNav">
-        <ul class="navbar-nav me-auto gap-lg-2">
+        <ul class="navbar-nav ms-auto gap-lg-2">
             <% if (session.userId) { %>
                 <li class="nav-item">
                     <a class="nav-link px-2" href="/tasks">Tasks</a>
@@ -26,40 +26,58 @@
             <% } %>
         </ul>
 
-        <ul class="navbar-nav ms-auto w-100 w-lg-auto mt-3 mt-lg-0">
+        <ul class="navbar-nav ms-auto">
 
             <% if (!session.userId) { %>
 
-            <li class="nav-item">
-                <a class="nav-link px-2" href="/login">Login</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link px-2" href="/register">Register</a>
-            </li>
+                <li class="nav-item">
+                    <a class="nav-link px-2" href="/login">Login</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-2" href="/register">Register</a>
+                </li>
 
             <% } else { %>
 
-            <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle px-2 d-flex align-items-center" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
-                Hello, <%= session.username %>
-                </a>
+                <li class="nav-item dropdown d-none d-lg-block">
+                    <a 
+                        class="nav-link dropdown-toggle px-2" 
+                        href="#" 
+                        id="userDropdown" 
+                        role="button" 
+                        data-bs-toggle="dropdown"
+                    >
+                        Hello, <%= session.username %>
+                    </a>
 
-                <ul class="dropdown-menu dropdown-menu-end mt-2 custom-dropdown">
-                    <li>
-                        <a class="dropdown-item" href="/profile">Profile</a>
-                    </li>
-                    <li>
-                        <a class="dropdown-item" href="/profile/edit">Edit Profile</a>
-                    </li>
-                    <li>
-                        <a class="dropdown-item" href="/profile/password">Change Password</a>
-                    </li>
-                    <li><hr class="dropdown-divider"></li>
-                    <li>
-                        <a class="dropdown-item text-danger" href="/logout">Logout</a>
-                    </li>
-                </ul>
-            </li>
+                    <ul class="dropdown-menu dropdown-menu-end mt-2">
+                        <li><a class="dropdown-item" href="/profile">Profile</a></li>
+                        <li><a class="dropdown-item" href="/profile/edit">Edit Profile</a></li>
+                        <li><a class="dropdown-item" href="/profile/password">Change Password</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="/logout">Logout</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item d-lg-none mt-2">
+                    <span class="nav-link disabled">Hello, <%= session.username %></span>
+                </li>
+
+                <li class="nav-item d-lg-none">
+                    <a class="nav-link px-2" href="/profile">Profile</a>
+                </li>
+
+                <li class="nav-item d-lg-none">
+                    <a class="nav-link px-2" href="/profile/edit">Edit Profile</a>
+                </li>
+
+                <li class="nav-item d-lg-none">
+                    <a class="nav-link px-2" href="/profile/password">Change Password</a>
+                </li>
+
+                <li class="nav-item d-lg-none">
+                    <a class="nav-link px-2 text-danger" href="/logout">Logout</a>
+                </li>
 
             <% } %>
 
