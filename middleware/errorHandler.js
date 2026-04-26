@@ -1,6 +1,14 @@
 const { logError } = require("../utils/logger");
 
+// Global error handling middleware
+// Catches all errors passed via next(err) across the application
 function errorHandler(err, req, res, next) {
+
+  // If response already started, delegate to default Express handler
+  if (res.headerSent) {
+    return next(err);
+  }
+
   // Always log full error
   logError(err, req);
 

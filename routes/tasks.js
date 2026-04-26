@@ -2,11 +2,18 @@ const express = require("express");
 const router = express.Router();
 const taskController = require("../controllers/taskController");
 const requireAuth = require("../middleware/auth");
-const { body } = require("express-validator");
-const { param } = require("express-validator");
+const { body, param } = require("express-validator");
 
+/**
+ * Task Routes
+ * Handles:
+ * - Task CRUD
+ * - Subtasks
+ * - Status updates
+ */
+
+// Tasks
 router.get("/", requireAuth, taskController.showTasks);
-
 router.get("/new", requireAuth, taskController.showNewTask);
 
 router.post("/", requireAuth,[
@@ -19,7 +26,7 @@ router.post("/", requireAuth,[
         .withMessage("Task title must be 100 characters or fewer.")
         .escape(),
     body("deadline")
-        .if(value => value && value.trim() !== "")
+        .optional({ checkFalsy: true})
         .isISO8601({ strict: true })
         .withMessage("Invalid date/time")
         .bail()
@@ -33,19 +40,22 @@ router.post("/", requireAuth,[
             return true;
         }),
     body("priority")
-        .exists()
+        .trim()
+        .notEmpty()
         .withMessage("Priority is required")
         .bail()
-        .trim()
         .toLowerCase()
         .isIn(["low", "medium", "high"])
         .withMessage("Invalid priority")
 ], taskController.createTask);
 
+// Task Detail
 router.get("/:id", requireAuth, [
     param("id").isInt().withMessage("Invalid task ID")
 ],taskController.showTaskDetail);
 
+
+// Subtasks
 router.post("/subtasks", requireAuth, [
     body("task_id")
         .notEmpty()
@@ -64,26 +74,28 @@ router.post("/subtasks", requireAuth, [
         .escape()
 ], taskController.createSubtask);
 
+// Task Status
 router.post("/:id/complete", requireAuth, [
-    body("id").isInt()
+    param("id").isInt()
 ], taskController.completeTask);
 
 router.post("/:id/delete", requireAuth, [
-    body("id").isInt()
+    param("id").isInt()
 ], taskController.deleteTask);
 
 router.post("/:id/undo", requireAuth, [
-    body("id").isInt()
+    param("id").isInt()
 ], taskController.undoTask);
 
+// Subtask Status
 router.post("/:taskId/subtasks/:subtaskId/complete", requireAuth, [
-    body("taskId").isInt(),
-    body("subtaskId").isInt()
+    param("taskId").isInt(),
+    param("subtaskId").isInt()
 ], taskController.completeSubtask);
 
 router.post("/:taskId/subtasks/:subtaskId/undo", requireAuth, [
-    body("taskId").isInt(),
-    body("subtaskId").isInt()
+    param("taskId").isInt(),
+    param("subtaskId").isInt()
 ], taskController.undoSubtask);
 
 module.exports = router;

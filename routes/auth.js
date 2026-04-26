@@ -1,12 +1,17 @@
 const express = require("express");
 const router = express.Router();
 const authController = require("../controllers/authController");
-const { check } = require('express-validator');
+const { body } = require('express-validator');
+
+/**
+ * Auth Routes
+ * Handles user registration, login and logout
+ */
 
 // Register
 router.get("/register", authController.showRegister);
 router.post("/register", [
-    check("username")
+    body("username")
         .trim()
         .notEmpty()
         .withMessage("Username is required.")
@@ -16,14 +21,14 @@ router.post("/register", [
         .bail()
         .not().matches(/\s/)
         .withMessage("Username must not contain spaces."),
-    check("email")
+    body("email")
         .notEmpty()
         .withMessage("Email is required.")
         .bail()
         .isEmail()
         .withMessage("Please enter a valid email address.")
         .normalizeEmail(),
-    check("password")
+    body("password")
         .notEmpty()
         .withMessage("Password is required.")
         .bail()
@@ -37,11 +42,11 @@ router.post("/register", [
 // Login
 router.get("/login", authController.showLogin);
 router.post("/login", [
-    check("username")
+    body("username")
         .trim()
         .notEmpty()
         .withMessage("Username is required."),
-    check("password")
+    body("password")
         .notEmpty()
         .withMessage("Password is required."),
 ], authController.loginUser);

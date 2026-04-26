@@ -1,32 +1,54 @@
 const db = require("./db");
 
+// Handles all database operations related to users and authenticaton
 module.exports = {
 
     // Get user by username
     findByUsername: async (username) => {
-        const [rows] = await db.query(
-            "SELECT * FROM users where username = ?",
-            [username]
-        );
-        return rows[0];
+        try {
+            const [rows] = await db.query(
+                `SELECT id, username, email, password_hash
+                FROM users
+                WHERE username = ?`,
+                [username]
+            );
+            return rows[0];
+        } catch (err) {
+            err.message = "DB: Failed to fetch user by username due to " + err.message;
+            throw err;
+        }
     },
 
     // Get user by id
     getUserById: async (userId) => {
-        const [rows] = await db.query(
-            "SELECT id, username, email FROM users WHERE id = ?",
-            [userId]
-        );
-        return rows[0];
+        try {
+            const [rows] = await db.query(
+                `SELECT id, username, email 
+                FROM users 
+                WHERE id = ?`,
+                [userId]
+            );
+            return rows[0];
+        } catch (err) {
+            err.message = "DB: Failed to fetch user by ID due to " + err.message;
+            throw err;
+        }
     },
 
     // Check for existing username or email during registration
     findDuplicate: async (username, email) => {
-        const [rows] = await db.query(
-            "SELECT * FROM users WHERE username = ? OR email = ?",
-            [username, email]
-        );
-        return rows;
+        try {
+            const [rows] = await db.query(
+                `SELECT id 
+                FROM users 
+                WHERE username = ? OR email = ?`,
+                [username, email]
+            );
+            return rows;
+        } catch (err) {
+            err.message = "DB: Failed to check duplicate user due to " + err.message;
+            throw err;
+        }
     },
 
     // Create a new user
@@ -49,21 +71,26 @@ module.exports = {
     updatePassword: async (userId, password_hash) => {
         try {
             await db.query(
-                "UPDATE users SET password_hash = ? WHERE id = ?",
+                `UPDATE users 
+                SET password_hash = ? 
+                WHERE id = ?`,
                 [password_hash, userId]
             );
         } catch (err) {
-            err.message = "DB: Failed to create user due to " + err.message;
+            err.message = "DB: Failed to update password due to " + err.message;
             throw err;
         }
     },
 
+    // Update username and email
     updateUserProfile: async (user) => {
         try {
             const { id, username, email } = user;
 
             await db.query(
-                "UPDATE users SET username = ?, email = ? WHERE id =?",
+                `UPDATE users 
+                SET username = ?, email = ? 
+                WHERE id =?`,
                 [username, email, id]
             );
         } catch (err) {

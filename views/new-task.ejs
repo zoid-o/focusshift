@@ -19,20 +19,38 @@
     <form method="POST" action="/tasks" class="d-flex flex-column gap-3">
       <div>
         <label class="mb-1 small text-muted">Task Title:</label>
-        <input type="text" name="title" class="form-control" placeholder="Enter the tasks title here" required>
+        <input 
+          type="text" 
+          name="title" 
+          class="form-control" 
+          placeholder="Enter the task title" 
+          value="<%= (old.title) || '' %>" 
+          required
+        >
       </div>
 
       <div>
-        <label class="mb-1 small text-muted">Deadline optional:</label>
-        <input type="datetime-local" name="deadline" class="form-control"  min="<%= new Date().toISOString().slice(0,16) %>">
+        <label class="mb-1 small text-muted">Deadline (optional):</label>
+        <%
+          const now = new Date();
+          now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+        %>
+
+        <input 
+          type="datetime-local" 
+          name="deadline"
+          value="<%= (old && old.deadline) || '' %>" 
+          class="form-control"  
+          min="<%= now.toISOString().slice(0,16) %>"
+        >
       </div>
 
       <div>
         <label class="mb-1 small text-muted">Priority:</label>
         <select name="priority" class="form-select">
-          <option value="low">Low</option>
-          <option value="medium" selected>Medium</option>
-          <option value="high">High</option>
+          <option value="low" <%= old && old.priority === "low" ? "selected" : "" %>>Low</option>
+          <option value="medium" <%= !old || old.priority === "medium" ? "selected" : "" %>>Medium</option>
+          <option value="high" <%= old && old.priority === "high" ? "selected" : "" %>>High</option>
         </select>
       </div>
       

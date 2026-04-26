@@ -2,6 +2,9 @@ const bcrypt = require("bcrypt");
 const userModel = require("../models/userModel");
 const { validationResult } = require('express-validator');
 
+// Handles authentication logic including registration, login and session management.
+// Uses bcrypt for secure password hashing and express-validator for input validation
+
 module.exports = {
 
     // Show register page
@@ -18,16 +21,18 @@ module.exports = {
 
         // Return validation errors to the form
         if (!errors.isEmpty()) {
-            return res.render("register", { errors: errors.array() });
+            return res.render("register", { 
+                errors: errors.array(),
+                old: req.body 
+            });
         }
 
         // Extract and sanitise input
-        const username = req.body.username.trim();
-        const email = req.body.email.trim();
+        const username = req.body.username?.trim();
+        const email = req.body.email?.trim();
         const password = req.body.password;
 
         try {
-
             // Check for exisitng username or email
             const existing = await userModel.findDuplicate(username, email);
             if (existing.length > 0) {
@@ -88,13 +93,14 @@ module.exports = {
             });
         }
 
-        const username = req.body.username.trim();
+        const username = req.body.username?.trim();
         const password = req.body.password;
 
         try {  
             // Find user by username
             const user = await userModel.findByUsername(username);
 
+            // Generic error prevents username enumeration
             if (!user) {
                 return res.render("login", {
                     errors: [{ msg: "Invalid username or password" }],
@@ -129,7 +135,7 @@ module.exports = {
         }
     },
 
-    // Destory session and log user out
+    // Destroy session and log user out
     logout: (req, res, next) => {
         req.session.destroy((err) => {
             if (err) {
@@ -138,6 +144,7 @@ module.exports = {
                 return next(err);
             }
 
+            // Clear session cookie and redirect user
             res.clearCookie("connect.sid");
             res.redirect(`${res.basePath}/dashboard`);
         })

@@ -18,12 +18,23 @@
     <form action="/profile/edit" method="POST" class="d-flex flex-column gap-3">
       <div>
         <label class="mb-1 small text-muted">Username</label>
-        <input type="text" name="username" class="form-control" value="<%= user.username || '' %>" required>
+        <input 
+          type="text" 
+          name="username" 
+          class="form-control" 
+          value="<%= (old.username) || user.username %>" 
+          required
+        >
       </div>
 
       <div>
         <label class="mb-1 small text-muted">Email</label>
-        <input type="email" name="email" class="form-control" value="<%= user.email || '' %>" required>
+        <input 
+          type="email" 
+          name="email" 
+          class="form-control" 
+          value="<%= (old.email) || user.email %>"
+          required>
       </div>
 
       <button class="btn btn-primary mt-2">Save Changes</button>

@@ -4,6 +4,14 @@ const profileController = require("../controllers/profileController");
 const requireAuth = require("../middleware/auth");
 const { body } = require("express-validator");
 
+/**
+ * Profile Routes
+ * Handles:
+ * - Viewing profile
+ * - Editing account details
+ * - Changing password
+ */
+
 // View Profile
 router.get("/profile", requireAuth, profileController.showProfile);
 
@@ -19,9 +27,12 @@ router.post("/profile/edit", requireAuth, [
         .isLength({ min: 6, max: 32})
         .withMessage("Username must be between 6 and 32 characters.")
         .bail()
-        .not().matches(/\s/)
-        .withMessage("Username must not contain spaces."),
+        .not()
+        .matches(/\s/)
+        .withMessage("Username must not contain spaces.")
+        .escape(),
     body("email")
+        .trim()
         .notEmpty()
         .withMessage("Email is required.")
         .bail()
@@ -35,9 +46,12 @@ router.get("/profile/password", requireAuth, profileController.showChangePasswor
 
 router.post("/profile/password", requireAuth, [
     body("current_password")
+        .trim()
         .notEmpty()
         .withMessage("Current password required"),
+
     body("new_password")
+        .trim()
         .notEmpty()
         .withMessage("New password is required")
         .bail()
@@ -47,6 +61,7 @@ router.post("/profile/password", requireAuth, [
         .matches(/[0-9]/)
         .withMessage("Password must contain at least one number"),
     body("confirm_password")
+        .trim()
         .notEmpty()
         .withMessage("Please confirm your password")
         .bail()

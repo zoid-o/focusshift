@@ -2,11 +2,14 @@ const taskModel = require("../models/taskModel")
 const distractionModel = require("../models/distractionModel")
 const { validationResult } = require("express-validator");
 
+// Handles all task-related operations including CRUD, subtasks, and progress tracking.
+
 module.exports = {
 
-    // Get /tasks
+    // GET /tasks
     showTasks: async (req, res, next) => {
         try {
+            // Safety Check to make sure user is logged in
             if (!req.session.userId) {
                 req.session.errorMessage = "Please login first.";
                 return res.redirect(`${res.basePath}/login`);
@@ -14,6 +17,7 @@ module.exports = {
 
             const tasks = await taskModel.getTasksByUser(req.session.userId);
             
+            // Calulate progress per task based on subtask
             for (let task of tasks) {
                 const progress = await taskModel.getTaskProgressBySubtasks(
                     task.id,
@@ -30,6 +34,7 @@ module.exports = {
 
             let logs = [];
 
+            // Only fetch distraction logs if a focus session is active
             if (req.session.focusStart) {
                 logs = await distractionModel.getLogsByUser(
                     req.session.userId,
@@ -44,13 +49,18 @@ module.exports = {
             });
 
         } catch (err) {
+            err.status = 500;
+            err.publicMessage = "Failed to load tasks.";
             next(err);
         }
     },
 
     // GET /tasks/new
     showNewTask: (req, res) => {
-        res.render("new-task", { errors: [] });
+        res.render("new-task", { 
+            errors: [],
+            old: {}
+        });
     },
 
     // POST /tasks
@@ -59,32 +69,37 @@ module.exports = {
         
         if (!errors.isEmpty()) {
             return res.render("new-task", {
-                errors: errors.array()
+                errors: errors.array(),
+                old: req.body
             });
         }
         
         try {
-            const { title, deadline, priority } = req.body;
+            let { title, deadline, priority } = req.body;
 
+            // Validation
             if (!title || title.trim() === "") {
                 return res.render("new-task", {
                     errors: [{ msg: "Task title is required." }],
-                    
+                    old: req.body
                 });
             }
 
-            const today = new Date().toISOString().split("T")[0];
+            title = title.trim();
 
-            if (deadline && deadline < today) {
+            // Datetime comparison
+            const now = new Date();
+            if (deadline && new Date(deadline).getTime() < Date.now()) {
                 return res.render("new-task", {
-                    errors: [{ msg: "Deadline cannot be in the past." }]
+                    errors: [{ msg: "Deadline cannot be in the past." }],
+                    old: req.body
                 });
             }
 
             const taskId = await taskModel.createTask(
                 req.session.userId,
                 title,
-                deadline,
+                deadline || null,
                 priority
             );
 
@@ -118,8 +133,15 @@ module.exports = {
                 req.session.userId
             );
 
-            res.render("task-detail", { task, subtasks,  errors: [] });
+            res.render("task-detail", { 
+                task, 
+                subtasks,  
+                errors: [],
+                old: {} 
+            });
         } catch (err) {
+            err.status = 500;
+            err.publicMessage = "Failed to load task.";
             next(err);
         }
     },
@@ -130,26 +152,32 @@ module.exports = {
         const { task_id, description } = req.body;
 
         try {
+            const task = await taskModel.getTaskById(task_id, req.session.userId);
+
+            if (!task) {
+                const err = new Error("Task not found");
+                err.status = 404;
+                err.publicMessage = "Task not found";
+                return next(err);
+            }
+
+            const subtasks = await taskModel.getSubtasks(task_id, req.session.userId);
 
             if (!description || description.trim() === "") {
-                const task = await taskModel.getTaskById(task_id, req.session.userId);
-                const subtasks = await taskModel.getSubtasks(task_id, req.session.userId);
-
                 return res.render("task-detail", { 
                     task, 
                     subtasks, 
-                    errors: [{ msg: "Subtask cannot be empty." }]
+                    errors: [{ msg: "Subtask cannot be empty." }],
+                    old: req.body
                 });
             }
             
             if (!errors.isEmpty()) {
-                const task = await taskModel.getTaskById(task_id, req.session.userId);
-                const subtasks = await taskModel.getSubtasks(task_id, req.session.userId);
-
                 return res.render("task-detail", { 
                     task, 
                     subtasks, 
-                    errors: errors.array()
+                    errors: errors.array(),
+                    old: req.body
                 });
             }
 
@@ -182,6 +210,8 @@ module.exports = {
 
             res.redirect(`${res.basePath}/tasks`)
         } catch (err) {
+            err.status = 500;
+            err.publicMessage = "Failed to complete task.";
             next(err);
         }
     },
@@ -198,6 +228,8 @@ module.exports = {
 
             res.redirect(`${res.basePath}/tasks`)
         } catch (err) {
+            err.status = 500;
+            err.publicMessage = "Failed to delete task.";
             next(err);
         }
     },
@@ -215,6 +247,8 @@ module.exports = {
 
             res.redirect(`${res.basePath}/tasks`)
         } catch (err) {
+            err.status = 500;
+            err.publicMessage = "Failed to update task.";
             next(err);
         }
     },
@@ -231,6 +265,7 @@ module.exports = {
                 "completed"
             );
 
+            // Recalculate parent task status after subtask update
             await taskModel.recalculateTaskStatusFromSubtasks(
                 taskId,
                 req.session.userId
@@ -240,6 +275,8 @@ module.exports = {
 
             res.redirect(`${res.basePath}/tasks/${taskId}`)
         } catch (err) {
+            err.status = 500;
+            err.publicMessage = "Failed to complete subtask.";
             next(err);
         }
     },
@@ -265,6 +302,8 @@ module.exports = {
 
             res.redirect(`${res.basePath}/tasks/${taskId}`)
         } catch (err) {
+            err.status = 500;
+            err.publicMessage = "Failed to update subtask.";
             next(err);
         }
     }
